@@ -1,0 +1,1723 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mohammad Adil | Combustion Research, KAUST</title>
+<meta name="description" content="Mohammad Adil, PhD candidate in Mechanical Engineering at KAUST. Research on lubricant-induced and hotspot-induced pre-ignition of methane and hydrogen using shock tubes, rapid compression machines and chemical kinetic modelling.">
+<meta name="author" content="Mohammad Adil">
+<meta property="og:title" content="Mohammad Adil | Combustion Research, KAUST">
+<meta property="og:description" content="PhD candidate at KAUST working on pre-ignition of low- and zero-carbon fuels.">
+<meta property="og:type" content="website">
+<!-- OPTIONAL: once the site is live, add a preview image for link sharing:
+<meta property="og:image" content="https://mdadil3-max.github.io/images/profile.jpg"> -->
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='1' x2='0' y2='0'%3E%3Cstop offset='0' stop-color='%23ff5e1a'/%3E%3Cstop offset='1' stop-color='%23ffb347'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='%230b1220'/%3E%3Cpath d='M32 10c3 9 13 14 13 27a13 13 0 0 1-26 0c0-7 4-11 7-15 1 5 3 7 6 8-2-7-2-13 0-20z' fill='url(%23g)'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style>
+/* ============================================================
+   DESIGN TOKENS: dark (default) and light themes
+   ============================================================ */
+:root, [data-theme="dark"] {
+  --bg: #0b1220;
+  --bg-2: #0f1828;
+  --surface: #131e33;
+  --surface-2: #18253f;
+  --text: #e9edf5;
+  --muted: #9aa6bb;
+  --line: rgba(255,255,255,.08);
+  --flame-1: #ff5e1a;
+  --flame-2: #ffb347;
+  --accent: #ff8a3d;
+  --shadow: 0 10px 30px rgba(0,0,0,.35);
+  --ph-bg: linear-gradient(135deg, #16223a, #1d2b48);
+  --nav-bg: rgba(11,18,32,.78);
+}
+[data-theme="light"] {
+  --bg: #f8f6f1;
+  --bg-2: #f0ede5;
+  --surface: #ffffff;
+  --surface-2: #faf8f4;
+  --text: #121a2b;
+  --muted: #586378;
+  --line: rgba(18,26,43,.1);
+  --flame-1: #e14d0c;
+  --flame-2: #f08c00;
+  --accent: #d9560f;
+  --shadow: 0 10px 30px rgba(18,26,43,.08);
+  --ph-bg: linear-gradient(135deg, #ece7dc, #e2dccf);
+  --nav-bg: rgba(248,246,241,.82);
+}
+:root { --flame: linear-gradient(100deg, var(--flame-1), var(--flame-2)); --radius: 16px; --max: 1120px; }
+
+/* ============================================================
+   BASE
+   ============================================================ */
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+body {
+  margin: 0; background: var(--bg); color: var(--text);
+  font: 400 16px/1.7 "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased; transition: background .3s, color .3s;
+}
+h1, h2, h3 { font-family: "Playfair Display", Georgia, serif; line-height: 1.2; margin: 0; font-weight: 600; }
+p { margin: 0 0 1rem; }
+a { color: inherit; }
+img { max-width: 100%; display: block; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+.container { width: min(var(--max), 100% - 32px); margin-inline: auto; }
+.skip { position: absolute; left: -999px; top: 8px; background: var(--surface); padding: 8px 14px; border-radius: 8px; z-index: 100; }
+.skip:focus { left: 16px; }
+.grad-text { background: var(--flame); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+/* ============================================================
+   NAVIGATION
+   ============================================================ */
+.nav {
+  position: sticky; top: 0; z-index: 50; background: var(--nav-bg);
+  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--line);
+}
+.nav .container { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+.brand { font-family: "Playfair Display", serif; font-weight: 700; font-size: 1.2rem; text-decoration: none; display: flex; align-items: center; gap: 10px; }
+.brand-mark { width: 30px; height: 30px; border-radius: 8px; background: var(--flame); display: grid; place-items: center; color: #fff; font-size: .85rem; font-family: "Inter"; font-weight: 600; }
+.nav-links { display: flex; gap: 4px; list-style: none; margin: 0; padding: 0; align-items: center; }
+.nav-links a { text-decoration: none; font-size: .9rem; color: var(--muted); padding: 8px 12px; border-radius: 8px; transition: color .2s, background .2s; }
+.nav-links a:hover, .nav-links a.active { color: var(--text); background: var(--surface); }
+.nav-actions { display: flex; align-items: center; gap: 6px; }
+.icon-btn { width: 40px; height: 40px; border-radius: 10px; border: 1px solid var(--line); background: transparent; color: var(--text); display: grid; place-items: center; cursor: pointer; transition: background .2s; }
+.icon-btn:hover { background: var(--surface); }
+.icon-btn svg { width: 18px; height: 18px; }
+.menu-btn { display: none; }
+[data-theme="dark"] .sun, [data-theme="light"] .moon { display: none; }
+
+@media (max-width: 900px) {
+  .menu-btn { display: grid; }
+  .nav-links {
+    position: absolute; top: 64px; left: 0; right: 0; flex-direction: column; align-items: stretch;
+    background: var(--bg); border-bottom: 1px solid var(--line); padding: 8px 16px 16px;
+    display: none;
+  }
+  .nav-links.open { display: flex; }
+  .nav-links a { padding: 12px; }
+}
+
+/* ============================================================
+   HERO
+   ============================================================ */
+.hero { position: relative; overflow: hidden; padding: 96px 0 120px; }
+.hero::before {
+  content: ""; position: absolute; inset: -20% -10% auto auto; width: 620px; height: 620px;
+  background: radial-gradient(circle, color-mix(in srgb, var(--flame-1) 28%, transparent), transparent 65%);
+  filter: blur(20px); pointer-events: none;
+}
+.hero-grid { position: relative; display: grid; grid-template-columns: 1.4fr 1fr; gap: 56px; align-items: center; }
+.eyebrow { display: inline-flex; align-items: center; gap: 8px; font-size: .8rem; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); font-weight: 600; margin-bottom: 18px; }
+.eyebrow::before { content: ""; width: 28px; height: 2px; background: var(--flame); }
+.hero h1 { font-size: clamp(2.6rem, 6vw, 4.2rem); font-weight: 700; letter-spacing: -.01em; }
+.hero .role { font-size: 1.08rem; color: var(--muted); margin: 14px 0 22px; }
+.hero .tagline { font-family: "Playfair Display", serif; font-style: italic; font-size: clamp(1.2rem, 2.4vw, 1.5rem); line-height: 1.45; margin-bottom: 32px; max-width: 34ch; }
+.btns { display: flex; flex-wrap: wrap; gap: 12px; }
+.btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 22px; border-radius: 999px; text-decoration: none; font-weight: 600; font-size: .95rem; transition: transform .2s, box-shadow .2s, background .2s; }
+.btn svg { width: 18px; height: 18px; }
+.btn-primary { background: var(--flame); color: #fff; box-shadow: 0 8px 24px color-mix(in srgb, var(--flame-1) 35%, transparent); }
+.btn-primary:hover { transform: translateY(-2px); }
+.btn-ghost { border: 1px solid var(--line); background: var(--surface); }
+.btn-ghost:hover { border-color: var(--accent); }
+.quick { display: flex; flex-wrap: wrap; gap: 28px; margin-top: 40px; padding-top: 24px; border-top: 1px solid var(--line); }
+.quick div { font-size: .85rem; color: var(--muted); }
+.quick strong { display: block; font-family: "Playfair Display", serif; font-size: 1.5rem; color: var(--text); font-weight: 600; }
+
+/* Photo frame */
+.photo-wrap { position: relative; justify-self: center; width: min(340px, 100%); }
+.photo-wrap::before { content: ""; position: absolute; inset: -10px; border-radius: 28px; background: var(--flame); opacity: .85; transform: rotate(3deg); }
+.photo-wrap .ph { position: relative; aspect-ratio: 4/5; border-radius: 22px; }
+
+/* Ignition pressure-trace drawing behind the hero */
+.trace { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 150px; opacity: .55; pointer-events: none; }
+.trace path { fill: none; stroke: url(#flameStroke); stroke-width: 2.2; stroke-dasharray: 2200; stroke-dashoffset: 2200; animation: draw 3.2s ease-out .4s forwards; }
+.trace-label { position: absolute; right: max(16px, calc((100% - var(--max)) / 2)); bottom: 118px; font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); opacity: 0; animation: fadeIn .6s ease 3s forwards; }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+@keyframes fadeIn { to { opacity: .8; } }
+
+/* ============================================================
+   PLACEHOLDER IMAGES
+   Each .ph box shows its label until a real image loads.
+   To add your image, put the file in /images with the exact
+   name used in the <img src="..."> and it will cover the box.
+   ============================================================ */
+.ph { position: relative; overflow: hidden; background: var(--ph-bg); display: grid; place-items: center; }
+.ph::after { content: attr(data-label); position: absolute; inset: auto 0 0 0; padding: 10px; text-align: center; font-size: .78rem; color: var(--muted); letter-spacing: .04em; }
+.ph .ph-icon { width: 42px; height: 42px; color: var(--muted); opacity: .6; }
+.ph img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 1; }
+
+
+/* Themed line illustrations shown until you add real images */
+.ph-art { width: 62%; max-width: 220px; height: auto; fill: none; stroke: var(--accent); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; opacity: .9; margin-bottom: 14px; transition: transform .4s ease; }
+.ph-art .fill { fill: color-mix(in srgb, var(--flame-1) 35%, transparent); }
+.card:hover .ph-art { transform: scale(1.06); }
+.hero { background-image: radial-gradient(color-mix(in srgb, var(--text) 9%, transparent) 1px, transparent 1px); background-size: 26px 26px; }
+@media (max-width: 900px) { .hero { padding-bottom: 170px; } .trace-label { bottom: 130px; } }
+
+/* ============================================================
+   SECTIONS
+   ============================================================ */
+section { padding: 96px 0; }
+section.alt { background: var(--bg-2); }
+.sec-head { margin-bottom: 48px; max-width: 640px; }
+.sec-head h2 { font-size: clamp(1.9rem, 4vw, 2.6rem); }
+.sec-head p { color: var(--muted); margin-top: 12px; }
+.kicker { font-size: .78rem; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); font-weight: 600; margin-bottom: 10px; display: block; }
+
+/* About */
+.about-grid { display: grid; grid-template-columns: 1.5fr 1fr; gap: 56px; }
+.about-grid .lead { font-size: 1.12rem; }
+.about-grid p { color: var(--muted); }
+.about-grid .lead { color: var(--text); }
+.facts { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 28px; align-self: start; }
+.facts h3 { font-size: 1.1rem; margin-bottom: 16px; }
+.facts dl { margin: 0; display: grid; gap: 14px; }
+.facts dt { font-size: .75rem; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); }
+.facts dd { margin: 2px 0 0; font-weight: 500; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.chip { font-size: .8rem; padding: 5px 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface-2); }
+
+/* Research cards */
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 22px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; transition: transform .25s, box-shadow .25s, border-color .25s; display: flex; flex-direction: column; }
+.card:hover { transform: translateY(-4px); box-shadow: var(--shadow); border-color: color-mix(in srgb, var(--accent) 45%, transparent); }
+.card .ph { aspect-ratio: 16/10; }
+.card-body { padding: 22px; }
+.card-num { font-size: .75rem; color: var(--accent); font-weight: 600; letter-spacing: .1em; }
+.card h3 { font-size: 1.2rem; margin: 6px 0 10px; }
+.card p { color: var(--muted); font-size: .93rem; margin: 0; }
+
+/* Publications */
+.pubs { list-style: none; padding: 0; margin: 0; display: grid; gap: 16px; }
+.pub { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px 26px; display: grid; grid-template-columns: 70px 1fr; gap: 20px; transition: border-color .25s; }
+.pub:hover { border-color: color-mix(in srgb, var(--accent) 45%, transparent); }
+.pub.featured { border-left: 3px solid var(--flame-1); }
+.pub-year { font-family: "Playfair Display", serif; font-size: 1.5rem; color: var(--muted); }
+.pub h3 { font-family: "Inter", sans-serif; font-size: 1.05rem; font-weight: 600; line-height: 1.45; margin-bottom: 6px; }
+.pub .authors { font-size: .9rem; color: var(--muted); margin-bottom: 8px; }
+.pub .authors b { color: var(--text); font-weight: 600; }
+.pub-meta { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; font-size: .88rem; }
+.journal { font-style: italic; }
+.doi { color: var(--accent); text-decoration: none; font-weight: 500; }
+.doi:hover { text-decoration: underline; }
+.tag { font-size: .7rem; font-weight: 600; text-transform: uppercase; letter-spacing: .08em; padding: 3px 10px; border-radius: 999px; background: var(--flame); color: #fff; }
+.more-link { margin-top: 24px; font-size: .92rem; color: var(--muted); }
+.more-link a { color: var(--accent); }
+
+/* Timeline */
+.tl-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; }
+.tl-cols h3 { font-size: 1.3rem; margin-bottom: 24px; }
+.timeline { position: relative; list-style: none; margin: 0; padding: 0 0 0 28px; }
+.timeline::before { content: ""; position: absolute; left: 6px; top: 6px; bottom: 6px; width: 2px; background: linear-gradient(var(--flame-1), var(--flame-2) 40%, var(--line)); }
+.timeline li { position: relative; padding-bottom: 30px; }
+.timeline li:last-child { padding-bottom: 0; }
+.timeline li::before { content: ""; position: absolute; left: -28px; top: 6px; width: 14px; height: 14px; border-radius: 50%; background: var(--bg); border: 2px solid var(--accent); }
+section.alt .timeline li::before { background: var(--bg-2); }
+.timeline li.now::before { background: var(--flame-1); box-shadow: 0 0 0 5px color-mix(in srgb, var(--flame-1) 25%, transparent); }
+.tl-date { font-size: .8rem; color: var(--accent); font-weight: 600; letter-spacing: .04em; }
+.tl-title { font-weight: 600; margin: 2px 0; }
+.tl-org { color: var(--muted); font-size: .92rem; }
+.tl-desc { color: var(--muted); font-size: .9rem; margin-top: 6px; }
+
+/* Awards & Conferences */
+.ac-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 32px; }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 28px; }
+.panel h3 { font-size: 1.25rem; margin-bottom: 20px; }
+.award-hl { display: flex; gap: 16px; align-items: center; padding: 18px; border-radius: 12px; background: color-mix(in srgb, var(--flame-1) 10%, transparent); border: 1px solid color-mix(in srgb, var(--flame-1) 30%, transparent); margin-bottom: 18px; }
+.award-hl svg { width: 38px; height: 38px; flex: none; color: var(--accent); }
+.award-hl strong { display: block; }
+.award-hl span { font-size: .88rem; color: var(--muted); }
+.list { list-style: none; margin: 0; padding: 0; }
+.list li { padding: 12px 0; border-top: 1px solid var(--line); font-size: .93rem; display: flex; justify-content: space-between; gap: 16px; }
+.list li:first-child { border-top: 0; }
+.list .when { color: var(--muted); white-space: nowrap; font-size: .85rem; }
+.list .where { display: block; color: var(--muted); font-size: .85rem; }
+
+/* Science communication */
+.scicom { display: grid; grid-template-columns: 1.1fr 1fr; gap: 48px; align-items: center; }
+.scicom p { color: var(--muted); }
+.channels { display: grid; gap: 16px; }
+.channel { display: flex; align-items: center; gap: 18px; padding: 20px 22px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); text-decoration: none; transition: transform .2s, border-color .2s; }
+.channel:hover { transform: translateX(4px); border-color: var(--accent); }
+.channel .ic { width: 48px; height: 48px; border-radius: 12px; display: grid; place-items: center; background: var(--flame); color: #fff; flex: none; }
+.channel .ic svg { width: 22px; height: 22px; }
+.channel strong { display: block; }
+.channel span { font-size: .88rem; color: var(--muted); }
+.channel .arrow { margin-left: auto; color: var(--muted); }
+
+/* Contact */
+.contact { text-align: center; }
+.contact .sec-head { margin-inline: auto; }
+.email-big { display: inline-block; font-family: "Playfair Display", serif; font-size: clamp(1.2rem, 3.4vw, 1.9rem); text-decoration: none; margin-bottom: 36px; border-bottom: 2px solid transparent; word-break: break-all; }
+.email-big:hover { border-bottom-color: var(--accent); }
+.socials { display: flex; justify-content: center; flex-wrap: wrap; gap: 14px; }
+.social { display: flex; flex-direction: column; align-items: center; gap: 8px; width: 96px; text-decoration: none; font-size: .8rem; color: var(--muted); }
+.social .ic { width: 56px; height: 56px; border-radius: 16px; border: 1px solid var(--line); background: var(--surface); display: grid; place-items: center; color: var(--text); font-weight: 700; font-size: 1rem; transition: transform .2s, background .2s, color .2s, border-color .2s; }
+.social .ic svg { width: 22px; height: 22px; }
+.social:hover .ic { background: var(--flame); color: #fff; border-color: transparent; transform: translateY(-3px); }
+.social:hover { color: var(--text); }
+
+footer { border-top: 1px solid var(--line); padding: 28px 0; font-size: .85rem; color: var(--muted); }
+footer .container { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+footer a { color: var(--muted); }
+
+/* ============================================================
+   INTERACTIVE LAB (shock tube + RCM simulators)
+   ============================================================ */
+.lab { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; overflow: hidden; box-shadow: var(--shadow); }
+.lab-tabs { display: flex; gap: 6px; padding: 8px; border-bottom: 1px solid var(--line); background: var(--surface-2); }
+.lab-tab { flex: 1; display: flex; align-items: center; justify-content: center; gap: 10px; padding: 12px 16px; border: 0; border-radius: 12px; background: transparent; color: var(--muted); font: 600 .95rem/1.2 "Inter", system-ui, sans-serif; cursor: pointer; transition: background .2s, color .2s; }
+.lab-tab svg { width: 30px; height: 18px; flex: none; }
+.lab-tab:hover { color: var(--text); }
+.lab-tab[aria-selected="true"] { background: var(--surface); color: var(--text); box-shadow: inset 0 -2px 0 var(--accent), 0 1px 3px rgba(0,0,0,.08); }
+.lab-panel { padding: 24px; }
+.lab-panel[hidden] { display: none; }
+.lab-intro { color: var(--muted); font-size: .95rem; max-width: 76ch; margin-bottom: 18px; }
+.lab-intro b { color: var(--text); font-weight: 600; }
+
+.stage { position: relative; border-radius: 14px; overflow: hidden; background: radial-gradient(120% 140% at 70% 0%, #17223b 0%, #070c16 62%); border: 1px solid rgba(255,255,255,.07); }
+.stage canvas { display: block; width: 100%; aspect-ratio: 1000 / 300; cursor: crosshair; touch-action: pan-y; }
+.stage-caption { display: flex; align-items: center; gap: 10px; padding: 11px 16px; font-size: .92rem; color: #e9edf5; background: rgba(255,255,255,.035); border-top: 1px solid rgba(255,255,255,.07); min-height: 46px; }
+.stage-caption .dot { width: 8px; height: 8px; border-radius: 50%; background: #5b6b88; flex: none; }
+.stage-caption.live .dot { background: #ff8a3d; box-shadow: 0 0 0 0 rgba(255,138,61,.6); animation: pulse 1.2s infinite; }
+.stage-caption.boom .dot { background: #ffd166; }
+@keyframes pulse { 70% { box-shadow: 0 0 0 8px rgba(255,138,61,0); } 100% { box-shadow: 0 0 0 0 rgba(255,138,61,0); } }
+.probe { position: absolute; display: none; pointer-events: none; background: rgba(8,13,25,.94); color: #e9edf5; border: 1px solid rgba(255,255,255,.14); border-radius: 8px; padding: 6px 10px; font-size: .76rem; line-height: 1.5; white-space: nowrap; font-variant-numeric: tabular-nums; z-index: 2; }
+
+.lab-body { display: grid; grid-template-columns: 300px 1fr; gap: 24px; margin-top: 22px; }
+.ctl { margin-bottom: 14px; }
+.ctl label { display: flex; justify-content: space-between; gap: 10px; font-size: .84rem; color: var(--muted); margin-bottom: 6px; }
+.ctl output { color: var(--text); font-weight: 600; font-variant-numeric: tabular-nums; }
+.ctl input[type="range"] { width: 100%; accent-color: var(--accent); margin: 0; }
+.ctl select { width: 100%; padding: 9px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface-2); color: var(--text); font: inherit; font-size: .9rem; }
+.ctl-btns { display: flex; gap: 10px; margin: 18px 0 12px; }
+.ctl-btns .btn { font: inherit; font-weight: 600; font-size: .92rem; padding: 10px 18px; cursor: pointer; color: var(--text); }
+.ctl-btns .btn-primary { border: 0; color: #fff; flex: 1; justify-content: center; }
+.toggle { display: inline-flex; align-items: center; gap: 8px; font-size: .84rem; color: var(--muted); cursor: pointer; }
+.toggle input { accent-color: var(--accent); width: 16px; height: 16px; }
+.readouts { display: grid; grid-template-columns: repeat(auto-fill, minmax(128px, 1fr)); gap: 8px; margin-top: 14px; }
+.lab-right { min-width: 0; }
+.readouts .wide { grid-column: span 2; }
+@media (max-width: 600px) { .readouts { grid-template-columns: 1fr 1fr; } }
+.readouts div { background: var(--surface-2); border: 1px solid var(--line); border-radius: 10px; padding: 8px 11px; }
+.readouts span { display: block; font-size: .68rem; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
+.readouts b { font-variant-numeric: tabular-nums; font-size: 1rem; font-weight: 600; }
+.readouts .hl { border-color: color-mix(in srgb, var(--accent) 55%, transparent); background: color-mix(in srgb, var(--flame-1) 8%, var(--surface-2)); }
+.plots { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-content: start; }
+.plots.one { grid-template-columns: 1fr; }
+.plots figure { margin: 0; background: var(--surface-2); border: 1px solid var(--line); border-radius: 12px; padding: 10px 10px 6px; }
+.plots canvas { display: block; width: 100%; aspect-ratio: 4 / 3.3; }
+.plots.one canvas { aspect-ratio: 2 / 1; }
+.plots figcaption { font-size: .78rem; color: var(--muted); padding: 6px 4px 2px; display: flex; flex-wrap: wrap; gap: 4px 14px; align-items: center; }
+.plots figcaption strong { color: var(--text); font-weight: 600; margin-right: 4px; }
+.sw { display: inline-block; width: 14px; height: 3px; border-radius: 2px; vertical-align: middle; margin-right: 5px; }
+.lab-note { font-size: .8rem; color: var(--muted); margin: 18px 0 0; }
+@media (max-width: 900px) { .lab-body { grid-template-columns: 1fr; } }
+@media (max-width: 600px) {
+  .stage canvas { aspect-ratio: 1000 / 600; }
+  .plots { grid-template-columns: 1fr; }
+  .lab-panel { padding: 14px; }
+  .lab-tab { font-size: .85rem; padding: 10px 8px; }
+  .lab-tab svg { display: none; }
+}
+
+
+/* ============================================================
+   POLISH LAYER: progress bar, embers, badges, ticker, stats,
+   spotlight cards, numbered kickers, footer, back-to-top
+   ============================================================ */
+.progress { position: fixed; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, var(--flame-1), var(--flame-2), #ffd166); transform-origin: 0 50%; transform: scaleX(0); z-index: 60; pointer-events: none; }
+
+/* hero */
+.embers { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.hero-grid { z-index: 1; }
+.hero-copy > * { animation: rise .9s cubic-bezier(.2,.7,.2,1) both; }
+.hero-copy > *:nth-child(2) { animation-delay: .08s; } .hero-copy > *:nth-child(3) { animation-delay: .16s; }
+.hero-copy > *:nth-child(4) { animation-delay: .24s; } .hero-copy > *:nth-child(5) { animation-delay: .32s; } .hero-copy > *:nth-child(6) { animation-delay: .4s; }
+.photo-wrap { animation: rise 1s cubic-bezier(.2,.7,.2,1) .2s both; }
+@keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+.hero h1 .grad-text { background-image: linear-gradient(100deg, var(--flame-1), var(--flame-2), #ffd166, var(--flame-1)); background-size: 220% auto; animation: shimmer 7s linear infinite; }
+@keyframes shimmer { to { background-position: 220% center; } }
+
+@property --ang { syntax: "<angle>"; initial-value: 0deg; inherits: false; }
+.photo-wrap { isolation: isolate; }
+.photo-wrap::before { background: conic-gradient(from var(--ang), var(--flame-1), var(--flame-2), #ffd166, var(--flame-2), var(--flame-1)); animation: spin 9s linear infinite; }
+.photo-wrap::after { content: ""; position: absolute; inset: -40px; z-index: -1; border-radius: 50%; background: radial-gradient(circle, color-mix(in srgb, var(--flame-1) 30%, transparent), transparent 68%); filter: blur(18px); }
+@keyframes spin { to { --ang: 360deg; } }
+.badge-float { position: absolute; z-index: 2; display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-radius: 14px; background: color-mix(in srgb, var(--surface) 82%, transparent); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); border: 1px solid var(--line); box-shadow: var(--shadow); font-size: .78rem; line-height: 1.3; animation: floaty 6s ease-in-out infinite; white-space: nowrap; }
+.badge-float strong { display: block; font-size: .82rem; }
+.badge-float span { color: var(--muted); }
+.badge-float .bi { width: 30px; height: 30px; border-radius: 9px; display: grid; place-items: center; background: var(--flame); color: #fff; flex: none; }
+.badge-float .bi svg { width: 16px; height: 16px; }
+.badge-float .live { width: 9px; height: 9px; border-radius: 50%; background: #3ddc84; box-shadow: 0 0 0 0 rgba(61,220,132,.6); animation: livepulse 1.8s infinite; flex: none; margin: 0 4px; }
+.b-now { left: -44px; bottom: 34px; }
+.b-award { right: -34px; top: 26px; animation-delay: -3s; }
+@keyframes floaty { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+@keyframes livepulse { 70% { box-shadow: 0 0 0 8px rgba(61,220,132,0); } 100% { box-shadow: 0 0 0 0 rgba(61,220,132,0); } }
+
+/* keyword ticker */
+.ticker { position: relative; overflow: hidden; border-block: 1px solid var(--line); background: var(--bg); padding: 18px 0; -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+.ticker-track { display: flex; width: max-content; animation: marquee 48s linear infinite; }
+.ticker:hover .ticker-track { animation-play-state: paused; }
+.ticker span { font-family: "Playfair Display", Georgia, serif; font-style: italic; font-size: 1.3rem; color: var(--muted); padding: 0 20px; white-space: nowrap; }
+.ticker span.sep { color: var(--accent); font-style: normal; font-size: 1rem; padding: 0; align-self: center; }
+@keyframes marquee { to { transform: translateX(-50%); } }
+
+/* numbered section kickers */
+main { counter-reset: sec; }
+.kicker::before { counter-increment: sec; content: counter(sec, decimal-leading-zero); display: inline-block; margin-right: 10px; padding-right: 10px; border-right: 1px solid color-mix(in srgb, var(--accent) 45%, transparent); opacity: .75; }
+.sec-head h2 { letter-spacing: -.01em; }
+section.alt { position: relative; }
+section.alt::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 1px; background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--flame-1) 45%, transparent), transparent); }
+
+/* stats */
+.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 56px; }
+.stat { position: relative; padding: 24px 22px; border-radius: 16px; background: var(--surface); border: 1px solid var(--line); overflow: hidden; }
+.stat b { display: block; font-family: "Playfair Display", Georgia, serif; font-size: clamp(2.2rem, 4vw, 2.9rem); font-weight: 700; line-height: 1; margin-bottom: 8px; background: var(--flame); -webkit-background-clip: text; background-clip: text; color: transparent; font-variant-numeric: tabular-nums; }
+.stat span { color: var(--muted); font-size: .88rem; }
+.stat::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: var(--flame); opacity: .8; }
+
+/* spotlight that follows the cursor on cards */
+.spot { position: relative; isolation: isolate; }
+.spot::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: 3; background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), color-mix(in srgb, var(--flame-1) 13%, transparent), transparent 45%); opacity: 0; transition: opacity .3s; }
+.spot:hover::after { opacity: 1; }
+.card:hover, .pub:hover, .panel:hover { box-shadow: var(--shadow), 0 0 0 1px color-mix(in srgb, var(--accent) 30%, transparent); }
+.pub.featured { background: linear-gradient(135deg, color-mix(in srgb, var(--flame-1) 9%, var(--surface)), var(--surface) 55%); box-shadow: 0 18px 40px -24px color-mix(in srgb, var(--flame-1) 55%, transparent); }
+.card-num { display: inline-block; padding: 2px 8px; border-radius: 6px; background: color-mix(in srgb, var(--flame-1) 12%, transparent); }
+
+/* buttons: subtle sheen */
+.btn-primary { position: relative; overflow: hidden; }
+.btn-primary::after { content: ""; position: absolute; top: 0; bottom: 0; width: 40%; left: -60%; background: linear-gradient(100deg, transparent, rgba(255,255,255,.35), transparent); transform: skewX(-20deg); transition: left .6s ease; }
+.btn-primary:hover::after { left: 120%; }
+
+/* back to top */
+.to-top { position: fixed; right: 20px; bottom: 20px; z-index: 40; width: 46px; height: 46px; border-radius: 14px; display: grid; place-items: center; background: var(--flame); color: #fff; box-shadow: 0 10px 24px color-mix(in srgb, var(--flame-1) 35%, transparent); opacity: 0; transform: translateY(14px); pointer-events: none; transition: opacity .3s, transform .3s; }
+.to-top.show { opacity: 1; transform: none; pointer-events: auto; }
+.to-top svg { width: 20px; height: 20px; }
+
+/* footer */
+.site-footer { border-top: 1px solid var(--line); padding: 56px 0 24px; color: var(--muted); font-size: .9rem; background: var(--bg); position: relative; }
+.site-footer::before { content: ""; position: absolute; top: -1px; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, transparent, var(--flame-1), var(--flame-2), transparent); opacity: .7; }
+.foot-grid { display: flex; justify-content: space-between; gap: 32px; flex-wrap: wrap; padding-bottom: 32px; }
+.foot-grid p { max-width: 40ch; margin: 14px 0 0; }
+.foot-links { display: flex; flex-wrap: wrap; gap: 8px 22px; align-content: flex-start; }
+.foot-links a { text-decoration: none; color: var(--muted); }
+.foot-links a:hover { color: var(--text); }
+.foot-bottom { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; padding-top: 20px; border-top: 1px solid var(--line); font-size: .82rem; }
+
+@media (max-width: 900px) {
+  .stats { grid-template-columns: repeat(2, 1fr); }
+  .b-now { left: -24px; bottom: 18px; } .b-award { right: -22px; top: 14px; }
+}
+@media (max-width: 560px) {
+  .badge-float { padding: 7px 10px; font-size: .7rem; } .badge-float strong { font-size: .74rem; } .badge-float .bi { width: 24px; height: 24px; }
+  .b-now { left: -30px; } .b-award { right: -30px; }
+  .ticker span { font-size: 1.05rem; padding: 0 14px; }
+  .stat { padding: 18px 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-copy > *, .photo-wrap, .badge-float, .ticker-track, .hero h1 .grad-text, .photo-wrap::before { animation: none !important; }
+}
+
+/* ============================================================
+   SCROLL ANIMATIONS
+   ============================================================ */
+.reveal { opacity: 0; transform: translateY(22px); transition: opacity .7s ease, transform .7s ease; }
+.reveal.in { opacity: 1; transform: none; }
+.js-off .reveal { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+  .trace path { animation: none; stroke-dashoffset: 0; }
+  .trace-label { animation: none; opacity: .8; }
+  * { transition: none !important; }
+}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width: 900px) {
+  section { padding: 72px 0; }
+  .hero { padding: 56px 0 170px; }
+  .hero-grid, .about-grid, .tl-cols, .ac-grid, .scicom { grid-template-columns: 1fr; gap: 40px; }
+  .photo-wrap { order: -1; width: min(240px, 70%); }
+}
+@media (max-width: 560px) {
+  .pub { grid-template-columns: 1fr; gap: 6px; padding: 20px; }
+  .list li { flex-direction: column; gap: 2px; }
+  .quick { gap: 20px; }
+  .btn { flex: 1 1 auto; justify-content: center; }
+}
+</style>
+</head>
+
+<body class="js-off">
+<a class="skip" href="#main">Skip to content</a>
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<!-- ======================= NAVIGATION ======================= -->
+<header class="nav">
+  <div class="container">
+    <a href="#top" class="brand" aria-label="Mohammad Adil, home"><span class="brand-mark">MA</span>Mohammad Adil</a>
+    <nav aria-label="Main">
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#about">About</a></li>
+        <li><a href="#research">Research</a></li>
+        <li><a href="#lab">Lab</a></li>
+        <li><a href="#publications">Publications</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#awards">Awards</a></li>
+        <li><a href="#outreach">Outreach</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <div class="nav-actions">
+      <button class="icon-btn" id="themeBtn" aria-label="Switch between dark and light mode">
+        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      </button>
+      <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ======================= 1. HERO ======================= -->
+<section class="hero" id="top">
+  <canvas class="embers" id="embers" aria-hidden="true"></canvas>
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <span class="eyebrow">Combustion Research · KAUST</span>
+      <h1>Mohammad <span class="grad-text">Adil</span></h1>
+      <p class="role">PhD Candidate, Mechanical Engineering · Clean Energy Research Platform (CERP), KAUST, Saudi Arabia</p>
+      <p class="tagline">Understanding what makes engines ignite too early, so that hydrogen and methane can power them cleanly.</p>
+      <div class="btns">
+        <!-- CV: keep your latest CV at assets/CV_Mohammad_Adil.pdf (replace the file to update it) -->
+        <a class="btn btn-primary" href="assets/CV_Mohammad_Adil.pdf" download>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>
+          Download CV
+        </a>
+        <a class="btn btn-ghost" href="#contact">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+          Get in touch
+        </a>
+      </div>
+      <div class="quick">
+        <div><strong>HPST + RCM</strong>Experimental platforms</div>
+        <div><strong>PROCI 2026</strong>First-author paper</div>
+        <div><strong>July 2027</strong>Expected PhD completion</div>
+      </div>
+    </div>
+
+    <div class="photo-wrap">
+      <!-- ▼▼ PLACEHOLDER: PROFESSIONAL PHOTO ▼▼
+           Save your photo as images/profile.jpg (portrait, about 800×1000 px). -->
+      <div class="ph" data-label="Your photo → images/profile.jpg">
+        <svg class="ph-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>
+        <img src="images/profile.jpg" alt="Portrait of Mohammad Adil" onerror="this.remove()">
+      </div>
+      <!-- ▲▲ END PLACEHOLDER ▲▲ -->
+      <div class="badge-float b-award">
+        <span class="bi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="m8.5 14-1.5 8 5-3 5 3-1.5-8"/></svg></span>
+        <div><strong>Young Investigator Award</strong><span>ASPACC 2023</span></div>
+      </div>
+      <div class="badge-float b-now">
+        <i class="live"></i>
+        <div><strong>Now researching</strong><span>H₂ &amp; CH₄ pre-ignition</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Decorative: an ignition pressure trace (slow compression, then a sharp ignition peak) -->
+  <svg class="trace" viewBox="0 0 1440 150" preserveAspectRatio="none" aria-hidden="true">
+    <defs>
+      <linearGradient id="flameStroke" x1="0" x2="1" y1="0" y2="0">
+        <stop offset="0" stop-color="var(--flame-2)" stop-opacity=".25"/>
+        <stop offset=".6" stop-color="var(--flame-1)"/>
+        <stop offset="1" stop-color="var(--flame-2)"/>
+      </linearGradient>
+    </defs>
+    <path d="M0 138 L180 138 C 260 137, 330 132, 420 124 C 520 115, 600 112, 700 110 C 780 108, 840 107, 880 104 C 900 102, 912 96, 922 70 C 930 40, 936 14, 944 10 C 952 14, 958 30, 966 44 C 990 70, 1040 80, 1120 86 C 1220 92, 1330 96, 1440 98"/>
+  </svg>
+  <span class="trace-label" aria-hidden="true">p(t) · ignition</span>
+</section>
+
+<!-- Keyword ticker (decorative) -->
+<div class="ticker" aria-hidden="true"><div class="ticker-track"><span>Hydrogen</span><span class="sep">✦</span><span>Methane</span><span class="sep">✦</span><span>Shock tubes</span><span class="sep">✦</span><span>Rapid compression</span><span class="sep">✦</span><span>Pre-ignition</span><span class="sep">✦</span><span>Lubricants</span><span class="sep">✦</span><span>Chemical kinetics</span><span class="sep">✦</span><span>High-speed imaging</span><span class="sep">✦</span><span>Energy transition</span><span class="sep">✦</span><span>Ignition delay</span><span class="sep">✦</span><span>Hydrogen</span><span class="sep">✦</span><span>Methane</span><span class="sep">✦</span><span>Shock tubes</span><span class="sep">✦</span><span>Rapid compression</span><span class="sep">✦</span><span>Pre-ignition</span><span class="sep">✦</span><span>Lubricants</span><span class="sep">✦</span><span>Chemical kinetics</span><span class="sep">✦</span><span>High-speed imaging</span><span class="sep">✦</span><span>Energy transition</span><span class="sep">✦</span><span>Ignition delay</span><span class="sep">✦</span></div></div>
+
+<!-- ======================= 2. ABOUT ======================= -->
+<section id="about" class="alt">
+  <div class="container">
+    <div class="sec-head reveal">
+      <span class="kicker">About</span>
+      <h2>Clean combustion for the energy transition</h2>
+    </div>
+    <div class="about-grid">
+      <div class="reveal">
+        <p class="lead">I am a PhD candidate in Mechanical Engineering at King Abdullah University of Science and Technology (KAUST), working in the Clean Energy Research Platform under the supervision of Prof. Aamir Farooq.</p>
+        <p>My research looks at pre-ignition, an abnormal combustion event that limits the efficiency of next-generation engines running on low- and zero-carbon fuels such as methane and hydrogen. I study how lubricant oil and hot spots trigger early ignition, using a high-pressure shock tube and a rapid compression machine at engine-relevant conditions. I combine these experiments with optical diagnostics, chemical kinetic simulations and fuel and lubricant analysis. The work is part of an industry-sponsored project with Saudi Aramco.</p>
+        <p>Before KAUST, I developed a methane–hydrogen reaction mechanism for NO<sub>x</sub> prediction at IIT Madras and worked on a field project at IIT Bombay. I hold B.Tech and M.Tech degrees in Mechanical Engineering from Aligarh Muslim University.</p>
+        <div class="chips" aria-label="Methods and tools">
+          <span class="chip">Shock tube &amp; RCM experiments</span>
+          <span class="chip">High-speed imaging</span>
+          <span class="chip">CHEMKIN Pro</span>
+          <span class="chip">Cantera</span>
+          <span class="chip">FlameMaster</span>
+          <span class="chip">MATLAB</span>
+          <span class="chip">ICP-OES</span>
+          <span class="chip">Spray &amp; droplet analysis</span>
+        </div>
+      </div>
+      <aside class="facts reveal">
+        <h3>At a glance</h3>
+        <dl>
+          <div><dt>Position</dt><dd>PhD Candidate, KAUST</dd></div>
+          <div><dt>Advisor</dt><dd>Prof. Aamir Farooq</dd></div>
+          <div><dt>Group</dt><dd>Clean Energy Research Platform (CERP)</dd></div>
+          <div><dt>Location</dt><dd>Jeddah / Thuwal, Saudi Arabia</dd></div>
+          <div><dt>Languages</dt><dd>English, Urdu, Hindi</dd></div>
+        </dl>
+      </aside>
+    </div>
+    <div class="stats">
+      <div class="stat reveal"><b data-count="3">3</b><span>Journal publications</span></div>
+      <div class="stat reveal"><b data-count="8">8</b><span>Conference talks &amp; presentations</span></div>
+      <div class="stat reveal"><b data-count="2">2</b><span>High-pressure facilities: HPST &amp; RCM</span></div>
+      <div class="stat reveal"><b data-count="1">1</b><span>Young Investigator Award</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= 3. RESEARCH ======================= -->
+<section id="research">
+  <div class="container">
+    <div class="sec-head reveal">
+      <span class="kicker">Research</span>
+      <h2>What I work on</h2>
+      <p>Experiments at engine-relevant pressures and temperatures, interpreted with chemical kinetics.</p>
+    </div>
+    <div class="cards">
+      <!-- Each card has an image placeholder. Save images with the names shown (landscape, about 1200×750 px). -->
+      <article class="card reveal">
+        <!-- ▼ PLACEHOLDER: images/research-preignition.jpg -->
+        <div class="ph" data-label="images/research-preignition.jpg">
+          <svg class="ph-art" viewBox="0 0 200 120" aria-hidden="true"><circle cx="60" cy="40" r="5"/><circle cx="78" cy="58" r="3.5"/><circle cx="52" cy="70" r="4"/><circle cx="72" cy="30" r="2.5"/><path d="M95 60h22" stroke-dasharray="3 4"/><circle class="fill" cx="140" cy="60" r="9"/><path d="M140 36v-8M140 92v-8M116 60h-8M172 60h-8M123 43l-6-6M157 77l6 6M157 43l6-6M123 77l-6 6"/></svg>
+          <img src="images/research-preignition.jpg" alt="Lubricant-induced pre-ignition experiment" onerror="this.remove()">
+        </div>
+        <div class="card-body">
+          <span class="card-num">01</span>
+          <h3>Lubricant-induced pre-ignition</h3>
+          <p>How oil droplets entering the combustion chamber ignite methane and hydrogen mixtures early. I study this with an oil-injection system on the shock tube and in the RCM, testing commercial and base oils.</p>
+        </div>
+      </article>
+
+      <article class="card reveal">
+        <!-- ▼ PLACEHOLDER: images/research-h2-ch4.jpg -->
+        <div class="ph" data-label="images/research-h2-ch4.jpg">
+          <svg class="ph-art" viewBox="0 0 200 120" aria-hidden="true"><path d="M38 60h26"/><circle class="fill" cx="34" cy="60" r="8"/><circle class="fill" cx="68" cy="60" r="8"/><path d="M135 60l-22-20M135 60l22-20M135 60l-22 20M135 60l22 20"/><circle class="fill" cx="135" cy="60" r="11"/><circle cx="111" cy="38" r="6"/><circle cx="159" cy="38" r="6"/><circle cx="111" cy="82" r="6"/><circle cx="159" cy="82" r="6"/></svg>
+          <img src="images/research-h2-ch4.jpg" alt="Hydrogen and methane ignition" onerror="this.remove()">
+        </div>
+        <div class="card-body">
+          <span class="card-num">02</span>
+          <h3>Hydrogen &amp; methane combustion</h3>
+          <p>Hotspot-induced pre-ignition and ignition chemistry of low- and zero-carbon fuels. I interpret the experiments with chemical kinetic simulations in CHEMKIN Pro and Cantera.</p>
+        </div>
+      </article>
+
+      <article class="card reveal">
+        <!-- ▼ PLACEHOLDER: images/research-flame-speed.jpg -->
+        <div class="ph" data-label="images/research-flame-speed.jpg">
+          <svg class="ph-art" viewBox="0 0 200 120" aria-hidden="true"><circle cx="100" cy="60" r="10" class="fill"/><circle cx="100" cy="60" r="24" opacity=".8"/><circle cx="100" cy="60" r="38" opacity=".55"/><circle cx="100" cy="60" r="52" opacity=".3"/><path d="M152 60h28M172 54l8 6-8 6"/></svg>
+          <img src="images/research-flame-speed.jpg" alt="Laminar flame propagation imaging" onerror="this.remove()">
+        </div>
+        <div class="card-body">
+          <span class="card-num">03</span>
+          <h3>Laminar flame speed</h3>
+          <p>Measuring how fast premixed flames propagate, using imaging in the shock tube and MATLAB-based flame-front extraction.</p>
+        </div>
+      </article>
+
+      <article class="card reveal">
+        <!-- ▼ PLACEHOLDER: images/research-diagnostics.jpg -->
+        <div class="ph" data-label="images/research-diagnostics.jpg">
+          <svg class="ph-art" viewBox="0 0 200 120" aria-hidden="true"><rect x="22" y="40" width="50" height="40" rx="6"/><path d="M72 52l18-8v32l-18-8"/><path d="M96 60h84" stroke-dasharray="2 5"/><path d="M96 52l84-22M96 68l84 22" opacity=".45"/><circle class="fill" cx="150" cy="60" r="7"/></svg>
+          <img src="images/research-diagnostics.jpg" alt="Optical diagnostics setup" onerror="this.remove()">
+        </div>
+        <div class="card-body">
+          <span class="card-num">04</span>
+          <h3>Optical diagnostics</h3>
+          <p>High-speed cameras, image intensifiers and pressure and DAQ pipelines to capture sprays, droplets and ignition events as they happen.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= INTERACTIVE LAB ======================= -->
+<!-- Simplified physics models of the two experiments. Everything runs in the browser; no setup needed. -->
+<section id="lab" class="alt">
+  <div class="container">
+    <div class="sec-head reveal">
+      <span class="kicker">Inside the lab</span>
+      <h2>Run the experiment yourself</h2>
+      <p>Interactive models of the two machines I use to study ignition. Change the settings, start the experiment and watch the gas heat up and ignite.</p>
+    </div>
+
+    <div class="lab reveal">
+      <div class="lab-tabs" role="tablist" aria-label="Choose an experiment">
+        <button class="lab-tab" role="tab" id="tab-st" aria-controls="panel-st" aria-selected="true">
+          <svg viewBox="0 0 30 18" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="1" y="5" width="28" height="8" rx="2"/><path d="M11 4v10" stroke-width="2"/><path d="M17 9h6m-2-2 2 2-2 2"/></svg>
+          Shock tube
+        </button>
+        <button class="lab-tab" role="tab" id="tab-rc" aria-controls="panel-rc" aria-selected="false" tabindex="-1">
+          <svg viewBox="0 0 30 18" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="5" width="22" height="8" rx="2"/><rect x="9" y="6" width="3" height="6" fill="currentColor"/><rect x="18" y="6" width="3" height="6" fill="currentColor"/><path d="M0 9h9M21 9h9"/></svg>
+          Twin-piston RCM
+        </button>
+      </div>
+
+      <!-- ---------- SHOCK TUBE ---------- -->
+      <div class="lab-panel" id="panel-st" role="tabpanel" aria-labelledby="tab-st">
+        <p class="lab-intro">A <b>shock tube</b> is a long tube split by a thin diaphragm. High-pressure gas on the left bursts the diaphragm and sends a <b>shock wave</b> into the fuel mixture on the right. The shock heats the mixture within microseconds, reflects off the end wall, and leaves the gas still, hot and compressed until it <b>ignites</b>. Hover over the tube to probe it.</p>
+        <div class="stage">
+          <canvas id="stCanvas" aria-label="Animated shock tube showing temperature along the tube"></canvas>
+          <div class="probe" id="stProbe"></div>
+          <div class="stage-caption" id="stCaption" aria-live="polite"><span class="dot"></span><span class="txt">Set the pressures, then fire the shock.</span></div>
+        </div>
+        <div class="lab-body">
+          <div>
+            <div class="ctl"><label for="stP4"><span>Driver pressure, P<sub>4</sub></span> <output id="stP4v"></output></label><input type="range" id="stP4" min="5" max="120" step="1" value="30"></div>
+            <div class="ctl"><label for="stP1"><span>Fill pressure of mixture, P<sub>1</sub></span> <output id="stP1v"></output></label><input type="range" id="stP1" min="0.2" max="4" step="0.05" value="0.8"></div>
+            <div class="ctl"><label for="stDriver">Driver gas</label>
+              <select id="stDriver"><option value="he">Helium</option><option value="mix">Helium / nitrogen (50:50)</option><option value="n2">Nitrogen</option></select></div>
+            <div class="ctl"><label for="stFuel">Test mixture</label>
+              <select id="stFuel"><option value="ch4">Methane / air</option><option value="h2">Hydrogen / air</option><option value="inert">Air only (no fuel)</option></select></div>
+            <div class="ctl-btns">
+              <button class="btn btn-primary" id="stGo">▶&nbsp; Fire shock</button>
+              <button class="btn btn-ghost" id="stReset">Reset</button>
+            </div>
+            <label class="toggle"><input type="checkbox" id="stSlow"> Slow motion</label>
+          </div>
+          <div class="lab-right">
+            <div class="plots">
+              <figure>
+                <canvas id="stXT" aria-label="Position-time wave diagram"></canvas>
+                <figcaption><strong>Wave diagram</strong><span><i class="sw" style="background:var(--accent)"></i>Shocks</span><span><i class="sw" style="background:var(--muted)"></i>Contact surface</span><span><i class="sw" style="background:#5b8def"></i>Expansion fan</span></figcaption>
+              </figure>
+              <figure>
+                <canvas id="stPT" aria-label="End-wall pressure trace"></canvas>
+                <figcaption><strong>End-wall pressure</strong>what the sensor records</figcaption>
+              </figure>
+            </div>
+            <div class="readouts">
+              <div><span>Shock Mach no.</span><b id="stMs">–</b></div>
+              <div><span>Shock speed</span><b id="stW">–</b></div>
+              <div><span>T<sub>2</sub> behind shock</span><b id="stT2">–</b></div>
+              <div><span>P<sub>2</sub> behind shock</span><b id="stP2">–</b></div>
+              <div class="hl"><span>T<sub>5</sub> test temp.</span><b id="stT5">–</b></div>
+              <div class="hl"><span>P<sub>5</sub> test pressure</span><b id="stP5">–</b></div>
+              <div class="hl wide"><span>Ignition delay time</span><b id="stTau">–</b></div>
+            </div>
+          </div>
+        </div>
+        <p class="lab-note">Model: ideal-gas shock-tube relations (incident and reflected shocks, centred expansion fan), 3 m driver and 6 m driven section, starting at 296 K. Ignition delay comes from a simple illustrative correlation, not a detailed kinetic model.</p>
+      </div>
+
+      <!-- ---------- RCM ---------- -->
+      <div class="lab-panel" id="panel-rc" role="tabpanel" aria-labelledby="tab-rc" hidden>
+        <p class="lab-intro">Our <b>twin-piston rapid compression machine</b> drives two opposed pistons towards each other, squeezing a fuel–air mixture into a small optical chamber in about 30 milliseconds. Because the pistons move in opposite directions, the machine stays balanced and vibrates less. Both pistons lock at <b>top dead centre</b> and hold the hot, compressed gas until it <b>auto-ignites</b>, which a camera can film through the window. Replacing some nitrogen with <b>argon</b> raises the compressed temperature.</p>
+        <div class="stage">
+          <canvas id="rcCanvas" aria-label="Animated twin-piston rapid compression machine"></canvas>
+          <div class="stage-caption" id="rcCaption" aria-live="polite"><span class="dot"></span><span class="txt">Set the conditions, then compress.</span></div>
+        </div>
+        <div class="lab-body">
+          <div>
+            <div class="ctl"><label for="rcCR"><span>Compression ratio</span> <output id="rcCRv"></output></label><input type="range" id="rcCR" min="6" max="18" step="0.5" value="12"></div>
+            <div class="ctl"><label for="rcT0"><span>Initial temperature, T<sub>0</sub></span> <output id="rcT0v"></output></label><input type="range" id="rcT0" min="300" max="420" step="5" value="350"></div>
+            <div class="ctl"><label for="rcP0"><span>Initial pressure, P<sub>0</sub></span> <output id="rcP0v"></output></label><input type="range" id="rcP0" min="0.5" max="2" step="0.05" value="1"></div>
+            <div class="ctl"><label for="rcAr"><span>Argon in the diluent</span> <output id="rcArv"></output></label><input type="range" id="rcAr" min="0" max="100" step="5" value="25"></div>
+            <div class="ctl"><label for="rcFuel">Fuel</label>
+              <select id="rcFuel"><option value="ch4">Methane</option><option value="h2">Hydrogen</option><option value="inert">None (air only)</option></select></div>
+            <div class="ctl-btns">
+              <button class="btn btn-primary" id="rcGo">▶&nbsp; Compress</button>
+              <button class="btn btn-ghost" id="rcReset">Reset</button>
+            </div>
+            <label class="toggle"><input type="checkbox" id="rcSlow"> Slow motion</label>
+          </div>
+          <div class="lab-right">
+            <div class="plots one">
+              <figure>
+                <canvas id="rcPT" aria-label="RCM pressure trace"></canvas>
+                <figcaption><strong>Pressure trace</strong>time measured from top dead centre (TDC)</figcaption>
+              </figure>
+            </div>
+            <div class="readouts">
+              <div><span style="text-transform:none;letter-spacing:.02em">γ = c<sub>p</sub>/c<sub>v</sub></span><b id="rcG">–</b></div>
+              <div><span>Stroke time</span><b>30 ms</b></div>
+              <div class="hl"><span>T<sub>c</sub> at TDC</span><b id="rcTc">–</b></div>
+              <div class="hl"><span>P<sub>c</sub> at TDC</span><b id="rcPc">–</b></div>
+              <div class="hl wide"><span>Ignition delay after TDC</span><b id="rcTau">–</b></div>
+            </div>
+          </div>
+        </div>
+        <p class="lab-note">Model: twin opposed pistons with adiabatic-core compression with γ from the N₂/Ar mixture, slow heat loss after TDC, and ignition found by integrating 1/τ over the pressure–temperature history (Livengood–Wu). The ignition correlation is illustrative, not a detailed kinetic model.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= 4. PUBLICATIONS ======================= -->
+<section id="publications">
+  <div class="container">
+    <div class="sec-head reveal">
+      <span class="kicker">Publications</span>
+      <h2>Selected publications</h2>
+    </div>
+
+    <!-- To add a paper: copy one <li class="pub"> block and edit it.
+         Add class="pub featured" and the <span class="tag">Featured</span> to highlight it. -->
+    <ol class="pubs">
+      <li class="pub reveal">
+        <div class="pub-year">2026</div>
+        <div>
+          <h3>Lubricant induced pre-ignition of methane and hydrogen under engine relevant conditions</h3>
+          <p class="authors"><b>M. Adil</b>, J. Subburaj, T.A. Kashif, F.T. Hong, E. Cenker, A. Farooq</p>
+          <div class="pub-meta">
+            <span class="journal">Proceedings of the Combustion Institute 41</span>
+            <a class="doi" href="https://doi.org/10.1016/j.proci.2026.106434" target="_blank" rel="noopener">DOI ↗</a>
+          </div>
+        </div>
+      </li>
+
+      <li class="pub reveal">
+        <div class="pub-year">2021</div>
+        <div>
+          <h3>Experimental and numerical study of pool boiling and critical heat flux enhancement using water based silica nanofluids</h3>
+          <p class="authors">S. Zafar, <b>M. Adil</b>, M. Azhar, M.A. Siddiqui</p>
+          <div class="pub-meta">
+            <span class="journal">Heat and Mass Transfer</span>
+            <a class="doi" href="https://doi.org/10.1007/s00231-021-03047-4" target="_blank" rel="noopener">DOI ↗</a>
+          </div>
+        </div>
+      </li>
+
+      <li class="pub reveal">
+        <div class="pub-year">2021</div>
+        <div>
+          <h3>A review on the thermal performance of natural convection in vertical annulus and its applications</h3>
+          <p class="authors">S. Husain, <b>M. Adil</b>, M. Arqam, B. Shabani</p>
+          <div class="pub-meta">
+            <span class="journal">Renewable and Sustainable Energy Reviews, 111463</span>
+            <a class="doi" href="https://doi.org/10.1016/j.rser.2021.111463" target="_blank" rel="noopener">DOI ↗</a>
+          </div>
+        </div>
+      </li>
+    </ol>
+    <!-- LINK: replace # with your Google Scholar profile URL -->
+    <p class="more-link reveal">Full list on <a href="#" target="_blank" rel="noopener">Google Scholar ↗</a></p>
+  </div>
+</section>
+
+<!-- ======================= 5. EXPERIENCE & EDUCATION ======================= -->
+<section id="experience" class="alt">
+  <div class="container">
+    <div class="sec-head reveal">
+      <span class="kicker">Journey</span>
+      <h2>Experience &amp; education</h2>
+    </div>
+    <div class="tl-cols">
+      <div class="reveal">
+        <h3>Experience</h3>
+        <ol class="timeline">
+          <li class="now">
+            <div class="tl-date">2023 – Present</div>
+            <div class="tl-title">PhD Researcher, Clean Energy Research Platform</div>
+            <div class="tl-org">KAUST, Thuwal, Saudi Arabia</div>
+            <p class="tl-desc">Oil-induced ignition of low-carbon fuels with a shock tube and RCM; oil-injection system and spray imaging; kinetic modelling; oil composition analysis. Industry-sponsored project (Saudi Aramco).</p>
+          </li>
+          <li>
+            <div class="tl-date">Aug 2021 – Mar 2023</div>
+            <div class="tl-title">Research Assistant</div>
+            <div class="tl-org">Indian Institute of Technology Madras, Chennai</div>
+            <p class="tl-desc">Developed a methane–hydrogen reaction mechanism with nitrogen chemistry to predict NO<sub>x</sub> in industrial gas turbines.</p>
+          </li>
+          <li>
+            <div class="tl-date">Feb 2021 – Jul 2021</div>
+            <div class="tl-title">Project Research Engineer</div>
+            <div class="tl-org">Indian Institute of Technology Bombay</div>
+            <p class="tl-desc">Field-tested indigenous anti-hail guns for sustainable apple production in Himachal Pradesh.</p>
+          </li>
+          <li>
+            <div class="tl-date">Aug 2018 – Jul 2020</div>
+            <div class="tl-title">Teaching Assistant</div>
+            <div class="tl-org">Aligarh Muslim University</div>
+            <p class="tl-desc">Heat and Mass Transfer Lab and Energy Conversion Systems Lab for undergraduates.</p>
+          </li>
+        </ol>
+      </div>
+      <div class="reveal">
+        <h3>Education</h3>
+        <ol class="timeline">
+          <li class="now">
+            <div class="tl-date">2023 – Expected July 2027</div>
+            <div class="tl-title">PhD, Mechanical Engineering</div>
+            <div class="tl-org">King Abdullah University of Science and Technology (KAUST)</div>
+            <p class="tl-desc">Oil-induced ignition and abnormal combustion in next-generation engines.</p>
+          </li>
+          <li>
+            <div class="tl-date">2018 – 2020</div>
+            <div class="tl-title">M.Tech, Thermal Engineering</div>
+            <div class="tl-org">Aligarh Muslim University, India</div>
+            <p class="tl-desc">Thesis: Pool boiling enhancement using nanofluids (experiments and numerical).</p>
+          </li>
+          <li>
+            <div class="tl-date">2014 – 2018</div>
+            <div class="tl-title">B.Tech, Mechanical Engineering</div>
+            <div class="tl-org">Aligarh Muslim University, India</div>
+            <p class="tl-desc">Thesis: Heat sinks for electronic cooling (experiments and numerical).</p>
+          </li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= 6. AWARDS & CONFERENCES ======================= -->
+<section id="awards">
+  <div class="container">
+    <div class="sec-head reveal">
+      <span class="kicker">Recognition</span>
+      <h2>Awards &amp; conferences</h2>
+    </div>
+    <div class="ac-grid">
+      <div class="panel reveal">
+        <h3>Awards &amp; programmes</h3>
+        <div class="award-hl">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="m8.5 14 -1.5 8 5-3 5 3-1.5-8"/></svg>
+          <div><strong>Young Investigator Award</strong><span>14th Asia-Pacific Conference on Combustion (ASPACC 2023), Taiwan</span></div>
+        </div>
+        <ul class="list">
+          <li><span>DII4ET PhD School, “Towards Zero Emissions Mobility”<span class="where">University of Naples Federico II, Italy</span></span><span class="when">Oct 2025</span></li>
+          <li><span>“Skills for the Future of Work: Beyond Technical Excellence”<span class="where">KAUST with the Aramco Young Leaders Advisory Board</span></span><span class="when">Oct 2026</span></li>
+          <li><span>GATE: 97.48 percentile (2020), 90.31 percentile (2019)</span><span class="when"></span></li>
+          <li><span>UGC Scholarship (M.Tech); Merit cum Means Scholarship (B.Tech)</span><span class="when">2014 – 2020</span></li>
+        </ul>
+      </div>
+      <div class="panel reveal">
+        <h3>Conference presentations &amp; talks</h3>
+        <ul class="list">
+          <li><span>16th SAS-CI Annual Conference<span class="where">Dhahran, Saudi Arabia</span></span><span class="when">Sep 2026</span></li>
+          <li><span>41st International Symposium on Combustion<span class="where">Kyoto, Japan</span></span><span class="when">Jul 2026</span></li>
+          <li><span>IMPACT Workshop, Aramco Americas (Detroit)<span class="where">Online</span></span><span class="when">May 2026</span></li>
+          <li><span>IMPACT Workshop, Aramco Americas (Detroit)<span class="where">Online</span></span><span class="when">Nov 2025</span></li>
+          <li><span>30th ICDERS<span class="where">Ottawa, Canada</span></span><span class="when">Jul 2025</span></li>
+          <li><span>14th ASPACC<span class="where">Taiwan</span></span><span class="when">May 2023</span></li>
+          <li><span>IHMTC 2019 &amp; National Systems Conference<span class="where">IIT Roorkee, India</span></span><span class="when">Dec 2019</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= 7. SCIENCE COMMUNICATION ======================= -->
+<section id="outreach" class="alt">
+  <div class="container scicom">
+    <div class="reveal">
+      <span class="kicker">Science communication</span>
+      <h2 style="font-size:clamp(1.9rem,4vw,2.6rem)">Science Around Us</h2>
+      <p style="margin-top:14px">Short videos on the <em>why</em> and <em>how</em> of everyday nature: the physics and chemistry behind things we see every day, explained in under a minute.</p>
+    </div>
+    <div class="channels reveal">
+      <!-- LINK: replace # with your YouTube channel URL -->
+      <a class="channel" href="#" target="_blank" rel="noopener">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+        <span><strong>YouTube Shorts</strong><span>Watch the explainers</span></span>
+        <span class="arrow">↗</span>
+      </a>
+      <!-- LINK: replace # with your Instagram profile URL -->
+      <a class="channel" href="#" target="_blank" rel="noopener">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></span>
+        <span><strong>Instagram</strong><span>Follow for new videos</span></span>
+        <span class="arrow">↗</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= 8. CONTACT ======================= -->
+<section id="contact" class="contact">
+  <div class="container">
+    <div class="sec-head reveal">
+      <span class="kicker">Contact</span>
+      <h2>Let's talk combustion</h2>
+      <p>Open to research collaborations, conference conversations and industry discussions.</p>
+    </div>
+    <a class="email-big grad-text reveal" href="mailto:mohammad.adil.1@kaust.edu.sa">mohammad.adil.1@kaust.edu.sa</a>
+    <div class="socials reveal">
+      <!-- LINKS: replace each # with your profile URL -->
+      <a class="social" href="#" target="_blank" rel="noopener" aria-label="LinkedIn profile"><span class="ic">in</span>LinkedIn</a>
+      <a class="social" href="#" target="_blank" rel="noopener" aria-label="Google Scholar profile">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M2 9.5 12 4l10 5.5-10 5.5z"/><path d="M6 12v4.5c0 1.5 2.7 3 6 3s6-1.5 6-3V12"/></svg></span>Scholar</a>
+      <a class="social" href="#" target="_blank" rel="noopener" aria-label="ResearchGate profile"><span class="ic">RG</span>ResearchGate</a>
+      <a class="social" href="#" target="_blank" rel="noopener" aria-label="ORCID profile"><span class="ic">iD</span>ORCID</a>
+      <a class="social" href="mailto:mohammad.adil.1@kaust.edu.sa" aria-label="Email">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span>Email</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container foot-grid">
+    <div>
+      <a href="#top" class="brand"><span class="brand-mark">MA</span>Mohammad Adil</a>
+      <p>PhD candidate at KAUST studying how and why low- and zero-carbon fuels ignite too early in engines.</p>
+    </div>
+    <nav class="foot-links" aria-label="Footer">
+      <a href="#about">About</a><a href="#research">Research</a><a href="#lab">Lab</a><a href="#publications">Publications</a><a href="#experience">Experience</a><a href="#contact">Contact</a>
+    </nav>
+  </div>
+  <div class="container foot-bottom">
+    <span>© <span id="year">2026</span> Mohammad Adil · Clean Energy Research Platform, KAUST</span>
+    <span>Designed with a little combustion physics</span>
+  </div>
+</footer>
+
+<a href="#top" class="to-top" id="toTop" aria-label="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></a>
+
+<script>
+(function () {
+  document.body.classList.remove('js-off');
+  var root = document.documentElement;
+
+  // Theme: saved choice, otherwise dark by default
+  try { var saved = localStorage.getItem('theme'); if (saved) root.setAttribute('data-theme', saved); } catch (e) {}
+  document.getElementById('themeBtn').addEventListener('click', function () {
+    var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('theme', next); } catch (e) {}
+  });
+
+  // Mobile menu
+  var menuBtn = document.getElementById('menuBtn'), links = document.getElementById('navLinks');
+  menuBtn.addEventListener('click', function () {
+    var open = links.classList.toggle('open');
+    menuBtn.setAttribute('aria-expanded', open);
+  });
+  links.addEventListener('click', function (e) {
+    if (e.target.tagName === 'A') { links.classList.remove('open'); menuBtn.setAttribute('aria-expanded', false); }
+  });
+
+  // Fade-in on scroll
+  var reveals = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    reveals.forEach(function (el) { io.observe(el); });
+  } else { reveals.forEach(function (el) { el.classList.add('in'); }); }
+
+  // Highlight the current section in the nav
+  var navAs = links.querySelectorAll('a');
+  var spy = new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) {
+      if (en.isIntersecting) navAs.forEach(function (a) { a.classList.toggle('active', a.getAttribute('href') === '#' + en.target.id); });
+    });
+  }, { rootMargin: '-45% 0px -50% 0px' });
+  document.querySelectorAll('main section[id]').forEach(function (s) { spy.observe(s); });
+
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // ---------- polish layer ----------
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // scroll progress + back-to-top
+  var prog = document.getElementById('progress'), toTop = document.getElementById('toTop'), ticking = false;
+  function onScroll() {
+    if (ticking) return; ticking = true;
+    requestAnimationFrame(function () {
+      var h = document.documentElement, max = h.scrollHeight - h.clientHeight;
+      prog.style.transform = 'scaleX(' + (max > 0 ? h.scrollTop / max : 0) + ')';
+      toTop.classList.toggle('show', h.scrollTop > 700);
+      ticking = false;
+    });
+  }
+  window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+  // cursor spotlight on cards
+  document.querySelectorAll('.card, .pub, .panel, .channel, .facts, .stat').forEach(function (el) {
+    el.classList.add('spot');
+    el.addEventListener('pointermove', function (e) {
+      var r = el.getBoundingClientRect();
+      el.style.setProperty('--mx', (e.clientX - r.left) + 'px'); el.style.setProperty('--my', (e.clientY - r.top) + 'px');
+    });
+  });
+
+  // count-up numbers
+  var nums = document.querySelectorAll('[data-count]');
+  if (!reduce && 'IntersectionObserver' in window) {
+    var cio = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return; cio.unobserve(en.target);
+        var el = en.target, end = +el.getAttribute('data-count'), t0 = performance.now();
+        (function tick(now) { var k = Math.min(1, (now - t0) / 1200), e = 1 - Math.pow(1 - k, 3); el.textContent = Math.round(end * e); if (k < 1) requestAnimationFrame(tick); })(t0);
+      });
+    }, { threshold: 0.6 });
+    nums.forEach(function (n) { n.textContent = '0'; cio.observe(n); });
+  }
+
+  // rising embers in the hero
+  var cv = document.getElementById('embers');
+  if (cv && !reduce) {
+    var ctx = cv.getContext('2d'), parts = [], W = 0, H = 0, run = false, rafId = null;
+    function size() {
+      var dpr = Math.min(window.devicePixelRatio || 1, 2); W = cv.clientWidth; H = cv.clientHeight;
+      cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      var n = W < 600 ? 28 : 64;
+      while (parts.length < n) parts.push(spawn(true)); parts.length = n;
+    }
+    function spawn(any) {
+      return { x: Math.random() * W, y: any ? Math.random() * H : H + 10, r: .6 + Math.random() * 1.9, vy: .25 + Math.random() * .8, vx: (Math.random() - .5) * .25, ph: Math.random() * 6.3, life: 0, max: 260 + Math.random() * 380, hue: 18 + Math.random() * 30 };
+    }
+    function frame() {
+      if (!run) { rafId = null; return; }
+      ctx.clearRect(0, 0, W, H);
+      var light = root.getAttribute('data-theme') === 'light';
+      ctx.globalCompositeOperation = light ? 'source-over' : 'lighter';
+      for (var i = 0; i < parts.length; i++) {
+        var p = parts[i]; p.life++; p.ph += .05;
+        p.y -= p.vy; p.x += p.vx + Math.sin(p.ph) * .25;
+        var k = p.life / p.max, a = Math.sin(Math.PI * Math.min(k, 1)) * (light ? .45 : .75) * (.7 + .3 * Math.sin(p.ph * 3));
+        if (k >= 1 || p.y < -10) { parts[i] = spawn(false); continue; }
+        var g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 4);
+        g.addColorStop(0, 'hsla(' + p.hue + ',100%,' + (light ? 50 : 65) + '%,' + a + ')'); g.addColorStop(1, 'hsla(' + p.hue + ',100%,50%,0)');
+        ctx.fillStyle = g; ctx.beginPath(); ctx.arc(p.x, p.y, p.r * 4, 0, 6.3); ctx.fill();
+      }
+      rafId = requestAnimationFrame(frame);
+    }
+    function start() { if (!run) { run = true; if (!rafId) rafId = requestAnimationFrame(frame); } }
+    size(); window.addEventListener('resize', size);
+    new IntersectionObserver(function (en) { if (en[0].isIntersecting && !document.hidden) start(); else run = false; }).observe(cv);
+    document.addEventListener('visibilitychange', function () { if (document.hidden) run = false; else start(); });
+  }
+})();
+</script>
+<script>
+/* ============================================================
+   INTERACTIVE LAB: shock tube + rapid compression machine
+   Simplified physics, drawn on <canvas>. No libraries needed.
+   ============================================================ */
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  if (!$('stCanvas')) return;
+  var cssVar = function (n) { return getComputedStyle(document.documentElement).getPropertyValue(n).trim(); };
+  var clamp = function (v, a, b) { return Math.max(a, Math.min(b, v)); };
+  var smooth = function (x) { x = clamp(x, 0, 1); return x * x * (3 - 2 * x); };
+  var FONT = '"Inter", system-ui, sans-serif';
+
+  /* ---------- gases and (illustrative) ignition-delay correlations; tau in µs, P in bar ---------- */
+  var DRIVERS = { he: { W: 4.003, g: 5 / 3, label: 'He' }, mix: { W: 16.0, g: 1.5, label: 'He/N₂' }, n2: { W: 28.01, g: 1.4, label: 'N₂' } };
+  var FUELS = {
+    ch4: { label: 'CH₄/air', W: 27.6, g: 1.39, tau: function (T, P) { return 0.179 * Math.pow(P, -0.9) * Math.exp(14450 / T); } },
+    h2: { label: 'H₂/air', W: 20.9, g: 1.40, tau: function (T, P) { return 2.8e-5 * Math.pow(P, -0.5) * Math.exp(19300 / T); } },
+    inert: { label: 'Air', W: 28.97, g: 1.40, tau: function () { return Infinity; } }
+  };
+
+  /* ---------- temperature colour map ---------- */
+  var CMAP = [[150, [40, 82, 160]], [296, [36, 50, 80]], [600, [112, 52, 50]], [900, [192, 72, 30]], [1200, [242, 112, 32]], [1600, [255, 168, 52]], [2200, [255, 216, 112]], [3000, [255, 248, 226]]];
+  function tRGB(T) {
+    if (T <= CMAP[0][0]) return CMAP[0][1];
+    for (var i = 1; i < CMAP.length; i++) if (T <= CMAP[i][0]) {
+      var a = CMAP[i - 1], b = CMAP[i], f = (T - a[0]) / (b[0] - a[0]);
+      return [0, 1, 2].map(function (k) { return Math.round(a[1][k] + (b[1][k] - a[1][k]) * f); });
+    }
+    return CMAP[CMAP.length - 1][1];
+  }
+  function tCol(T, al) { var c = tRGB(T); return 'rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',' + (al == null ? 1 : al) + ')'; }
+
+  /* ---------- canvas helpers ---------- */
+  function fit(cv) {
+    var dpr = Math.min(window.devicePixelRatio || 1, 2), w = cv.clientWidth, h = cv.clientHeight;
+    if (!w || !h) return null;
+    var W = Math.round(w * dpr), H = Math.round(h * dpr);
+    if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; }
+    var ctx = cv.getContext('2d'); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, w, h);
+    return { ctx: ctx, w: w, h: h };
+  }
+  function rr(ctx, x, y, w, h, r) { ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); }
+  function niceStep(range, n) { var raw = range / n, p = Math.pow(10, Math.floor(Math.log10(raw))), m = raw / p; return (m < 1.5 ? 1 : m < 3 ? 2 : m < 7 ? 5 : 10) * p; }
+  function niceCeil(v) { var s = niceStep(v, 4); return Math.ceil(v / s) * s; }
+  function axes(ctx, w, h, o) {
+    var L = 46, R = 12, T = 12, B = 34, pw = w - L - R, ph = h - T - B;
+    var X = function (v) { return L + (v - o.xmin) / (o.xmax - o.xmin) * pw; };
+    var Y = function (v) { return T + ph - (v - o.ymin) / (o.ymax - o.ymin) * ph; };
+    var line = cssVar('--line'), muted = cssVar('--muted');
+    ctx.font = '10.5px ' + FONT; ctx.lineWidth = 1; ctx.strokeStyle = line; ctx.fillStyle = muted;
+    var xs = niceStep(o.xmax - o.xmin, w < 360 ? 4 : 5), ys = niceStep(o.ymax - o.ymin, 4), v;
+    ctx.textAlign = 'center'; ctx.textBaseline = 'top';
+    for (v = Math.ceil(o.xmin / xs - 1e-9) * xs; v <= o.xmax + 1e-9; v += xs) { var x = X(v); ctx.beginPath(); ctx.moveTo(x, T); ctx.lineTo(x, T + ph); ctx.stroke(); ctx.fillText(String(+v.toFixed(6)), x, T + ph + 5); }
+    ctx.textAlign = 'right'; ctx.textBaseline = 'middle';
+    for (v = Math.ceil(o.ymin / ys - 1e-9) * ys; v <= o.ymax + 1e-9; v += ys) { var y = Y(v); ctx.beginPath(); ctx.moveTo(L, y); ctx.lineTo(L + pw, y); ctx.stroke(); ctx.fillText(String(+v.toFixed(6)), L - 6, y); }
+    ctx.textAlign = 'center'; ctx.textBaseline = 'bottom'; ctx.fillText(o.xlabel, L + pw / 2, h - 1);
+    ctx.save(); ctx.translate(11, T + ph / 2); ctx.rotate(-Math.PI / 2); ctx.textBaseline = 'middle'; ctx.fillText(o.ylabel, 0, 0); ctx.restore();
+    return { X: X, Y: Y, L: L, T: T, pw: pw, ph: ph };
+  }
+  function tauArrow(ctx, x0, x1, y, label, col) {
+    ctx.save(); ctx.strokeStyle = col; ctx.fillStyle = col; ctx.lineWidth = 1.3;
+    ctx.beginPath(); ctx.moveTo(x0, y); ctx.lineTo(x1, y); ctx.stroke();
+    [[x0, 1], [x1, -1]].forEach(function (e) { if (Math.abs(x1 - x0) < 8) return; ctx.beginPath(); ctx.moveTo(e[0], y); ctx.lineTo(e[0] + 6 * e[1], y - 3.5); ctx.lineTo(e[0] + 6 * e[1], y + 3.5); ctx.closePath(); ctx.fill(); });
+    ctx.font = '600 11px ' + FONT;
+    var tw = ctx.measureText(label).width;
+    if (x1 - x0 > tw + 16) { ctx.textAlign = 'center'; ctx.textBaseline = 'bottom'; ctx.fillText(label, (x0 + x1) / 2, y - 4); }
+    else { ctx.textAlign = 'left'; ctx.textBaseline = 'middle'; ctx.fillText(label, x1 + 6, y); }
+    ctx.restore();
+  }
+  function colorbar(ctx, x, y, w) {
+    var g = ctx.createLinearGradient(x, 0, x + w, 0);
+    for (var i = 0; i <= 20; i++) { var T = 200 + i * 140; g.addColorStop(i / 20, tCol(T)); }
+    ctx.fillStyle = g; rr(ctx, x, y, w, 6, 3); ctx.fill();
+    ctx.font = '10px ' + FONT; ctx.fillStyle = 'rgba(200,210,228,.75)'; ctx.textBaseline = 'top';
+    [[300, 'left'], [1500, 'center'], [3000, 'right']].forEach(function (k) { ctx.textAlign = k[1]; ctx.fillText(k[0] + ' K', x + (k[0] - 200) / 2800 * w, y + 9); });
+    ctx.textAlign = 'right'; ctx.textBaseline = 'bottom'; ctx.fillText('Temperature', x + w, y - 3);
+  }
+  var fmt = function (v, d) { return isFinite(v) ? v.toFixed(d) : '–'; };
+  function fmtTau(s) { if (!isFinite(s)) return '–'; return s < 1e-3 ? Math.round(s * 1e6) + ' µs' : (s * 1e3).toFixed(s < 0.01 ? 2 : 1) + ' ms'; }
+  function setCaption(el, text, mode) { el.className = 'stage-caption' + (mode ? ' ' + mode : ''); el.querySelector('.txt').innerHTML = text; }
+
+  /* ============================================================
+     SHOCK TUBE
+     ============================================================ */
+  var st = { s: null, t: 0, real: 0, run: false, done: false, parts: [], probe: null };
+
+  function stRead() { return { P4: +$('stP4').value, P1: +$('stP1').value, driver: $('stDriver').value, fuel: $('stFuel').value }; }
+
+  function stSolve(p) {
+    var d = DRIVERS[p.driver], f = FUELS[p.fuel], Ru = 8314, T1 = 296, T4 = 296, L4 = 3, L1 = 6;
+    var g1 = f.g, g4 = d.g, a1 = Math.sqrt(g1 * Ru * T1 / f.W), a4 = Math.sqrt(g4 * Ru * T4 / d.W), target = p.P4 / p.P1;
+    function ratio(Ms) {   // shock-tube equation: P4/P1 as a function of shock Mach number
+      var p21 = 1 + 2 * g1 / (g1 + 1) * (Ms * Ms - 1);
+      var b = 1 - (g4 - 1) / (g1 + 1) * (a1 / a4) * (Ms - 1 / Ms);
+      return b <= 0 ? Infinity : p21 * Math.pow(b, -2 * g4 / (g4 - 1));
+    }
+    var lo = 1.00001, hi = 25;
+    for (var i = 0; i < 90; i++) { var m = (lo + hi) / 2; if (ratio(m) > target) hi = m; else lo = m; }
+    var Ms = (lo + hi) / 2, M2 = Ms * Ms;
+    var p21 = 1 + 2 * g1 / (g1 + 1) * (M2 - 1);
+    var T21 = (2 * g1 * M2 - (g1 - 1)) * ((g1 - 1) * M2 + 2) / ((g1 + 1) * (g1 + 1) * M2);
+    var r21 = (g1 + 1) * M2 / ((g1 - 1) * M2 + 2);
+    var W = Ms * a1, u2 = W * (1 - 1 / r21), P2 = p.P1 * p21, T2 = T1 * T21, a2 = a1 * Math.sqrt(T21);
+    var P5 = p.P1 * ((2 * g1 * M2 - (g1 - 1)) / (g1 + 1)) * (((3 * g1 - 1) * M2 - 2 * (g1 - 1)) / ((g1 - 1) * M2 + 2));
+    var T5 = T1 * ((2 * (g1 - 1) * M2 + (3 - g1)) * ((3 * g1 - 1) * M2 - 2 * (g1 - 1))) / ((g1 + 1) * (g1 + 1) * M2);
+    var K = Ms / (M2 - 1) * Math.sqrt(1 + 2 * (g1 - 1) / ((g1 + 1) * (g1 + 1)) * (M2 - 1) * (g1 + 1 / M2));
+    var Mr = (1 + Math.sqrt(1 + 4 * K * K)) / (2 * K), VR = Mr * a2 - u2;
+    var a3 = a4 * Math.pow(P2 / p.P4, (g4 - 1) / (2 * g4)), T3 = T4 * (a3 / a4) * (a3 / a4);
+    var ta = L1 / W, tc = (L1 + VR * ta) / (VR + u2), xCs = u2 * tc;
+    var tauUs = f.tau(T5, P5), tau = isFinite(tauUs) ? Math.max(tauUs, 2) * 1e-6 : Infinity;
+    var TEST = 0.006, ign = tau < TEST;
+    var win = ign ? Math.max(0.0025, tau * 1.35 + 0.0012) : TEST;
+    var s = {
+      p: p, d: d, f: f, g1: g1, g4: g4, a1: a1, a4: a4, a3: a3, L1: L1, L4: L4, T1: T1, T4: T4, P1: p.P1, P4: p.P4,
+      Ms: Ms, W: W, u2: u2, P2: P2, T2: T2, T3: T3, P5: P5, T5: T5, VR: VR, ta: ta, tc: tc, xCs: xCs,
+      tau: tau, ign: ign, win: win, tEnd: ta + win, tIg: ign ? ta + tau : Infinity,
+      Tb: Math.min(T5 + 1700, 3000), Pr: 2.4, rise: Math.max(25e-6, win * 0.015)
+    };
+    s.flameV = ign ? (L1 - xCs) / Math.max((s.tEnd - s.tIg) * 0.3, 1e-5) : 0;
+    s.xc = function (t) { return t < tc ? u2 * t : xCs; };
+    s.xR = function (t) { return t <= ta ? L1 : t < tc ? L1 - VR * (t - ta) : xCs; };
+    s.pEW = function (t) {
+      if (t < ta) return p.P1;
+      var P = P5;
+      if (ign && t > s.tIg) P *= 1 + (s.Pr - 1) * smooth((t - s.tIg) / s.rise) - 0.12 * smooth((t - s.tIg - s.rise) / win);
+      return P * (1 + 0.005 * Math.sin(t * 9.1e4) * Math.sin(t * 2.3e4));
+    };
+    s.Pmax = ign ? P5 * s.Pr : P5;
+    return s;
+  }
+
+  function stState(s, x, t) {
+    if (t <= 0) return x < 0 ? { T: s.T4, P: s.P4, u: 0, d: 1 } : { T: s.T1, P: s.P1, u: 0, d: 0 };
+    var xc = s.xc(t), moving = t < s.tc;
+    if (x >= xc) {
+      if (t > s.ta && x >= s.xR(t) - 1e-9) {
+        if (s.ign && t > s.tIg && x >= s.L1 - s.flameV * (t - s.tIg)) {
+          var b = smooth((t - s.tIg) / s.rise);
+          return { T: s.T5 + (s.Tb - s.T5) * b, P: s.P5 * (1 + (s.Pr - 1) * b), u: 0, d: 0, burnt: 1 };
+        }
+        return { T: s.T5, P: s.P5, u: 0, d: 0 };
+      }
+      if (x <= s.W * t) return { T: s.T2, P: s.P2, u: moving ? s.u2 : 0, d: 0 };
+      return { T: s.T1, P: s.P1, u: 0, d: 0 };
+    }
+    var head = -s.a4 * t, tail = Math.min((s.u2 - s.a3) * t, xc);
+    if (x < head) return { T: s.T4, P: s.P4, u: 0, d: 1 };
+    if (x < tail) {
+      var u = 2 / (s.g4 + 1) * (s.a4 + x / t), a = s.a4 - (s.g4 - 1) / 2 * u, r = a / s.a4;
+      return { T: s.T4 * r * r, P: s.P4 * Math.pow(r, 2 * s.g4 / (s.g4 - 1)), u: moving ? u : 0, d: 1 };
+    }
+    return { T: s.T3, P: s.P2, u: moving ? s.u2 : 0, d: 1 };
+  }
+
+  function stInitParts() {
+    st.parts = [];
+    for (var i = 0; i < 80; i++) st.parts.push({ x: -3 + Math.random() * 3, y: 0.1 + Math.random() * 0.8, d: 1 });
+    for (i = 0; i < 150; i++) st.parts.push({ x: Math.random() * 6, y: 0.1 + Math.random() * 0.8, d: 0 });
+  }
+
+  function stPhases() { var k = $('stSlow').checked ? 2.4 : 1; return { A: 3.2 * k, B: 4.8 * k }; }
+  function stSimTime(real) { var ph = stPhases(), s = st.s; return real < ph.A ? s.ta * real / ph.A : s.ta + Math.min(1, (real - ph.A) / ph.B) * s.win; }
+
+  function stAdvance(dt) {
+    var s = st.s; st.real += dt;
+    var tNew = stSimTime(st.real), n = Math.max(1, Math.ceil((tNew - st.t) / 4e-5)), h = (tNew - st.t) / n;
+    for (var k = 0; k < n; k++) {
+      var tt = st.t + h * (k + 0.5);
+      for (var i = 0; i < st.parts.length; i++) { var p = st.parts[i]; p.x = clamp(p.x + stState(s, p.x, tt).u * h, -s.L4 + 0.01, s.L1 - 0.01); }
+    }
+    st.t = tNew;
+    var ph = stPhases();
+    if (st.real >= ph.A + ph.B) { st.run = false; st.done = true; $('stGo').innerHTML = '↻&nbsp; Run again'; }
+    stCaption();
+  }
+
+  function stCaption() {
+    var s = st.s, t = st.t, el = $('stCaption');
+    if (!st.run && !st.done) return setCaption(el, 'Set the pressures, then fire the shock. Predicted test conditions: <b>' + Math.round(s.T5) + ' K</b>, <b>' + fmt(s.P5, 1) + ' bar</b>.');
+    if (t < s.ta * 0.12) return setCaption(el, 'The diaphragm bursts. The high-pressure driver gas rushes into the tube.', 'live');
+    if (t < s.ta) return setCaption(el, 'The incident shock travels at <b>Mach ' + fmt(s.Ms, 2) + '</b> (' + Math.round(s.W) + ' m/s) and heats the mixture to ' + Math.round(s.T2) + ' K.', 'live');
+    if (s.ign && t >= s.tIg) return setCaption(el, '<b>Ignition!</b> The mixture ignited <b>' + fmtTau(s.tau) + '</b> after the shock reflected.', 'boom');
+    if (st.done) return setCaption(el, 'No ignition within the 6 ms test time at ' + Math.round(s.T5) + ' K. Raise P<sub>4</sub> or lower P<sub>1</sub> for a hotter shock.');
+    return setCaption(el, 'The shock reflects off the end wall. Gas behind it is still, at <b>' + Math.round(s.T5) + ' K</b> and <b>' + fmt(s.P5, 1) + ' bar</b>. Waiting for ignition…', 'live');
+  }
+
+  function stDrawStage() {
+    var f = fit($('stCanvas')); if (!f || !st.s) return;
+    var ctx = f.ctx, w = f.w, h = f.h, s = st.s, t = st.t, mob = w < 600;
+    var padL = mob ? 14 : 44, padR = mob ? 14 : 44, top = h * (mob ? 0.30 : 0.33), th = h * (mob ? 0.30 : 0.30), tw = w - padL - padR;
+    var X = function (x) { return padL + (x + s.L4) / (s.L4 + s.L1) * tw; };
+    st.geom = { padL: padL, tw: tw, top: top, th: th, X: X };
+
+    // tube shell
+    rr(ctx, padL - 5, top - 5, tw + 10, th + 10, 11); ctx.fillStyle = 'rgba(255,255,255,.05)'; ctx.fill(); ctx.strokeStyle = 'rgba(255,255,255,.28)'; ctx.lineWidth = 1.4; ctx.stroke();
+    // flanges every metre
+    ctx.fillStyle = 'rgba(255,255,255,.16)';
+    for (var xm = -s.L4 + 1; xm < s.L1; xm += 1) if (xm !== 0) ctx.fillRect(X(xm) - 1.5, top - 8, 3, th + 16);
+
+    // gas
+    ctx.save(); rr(ctx, padL, top, tw, th, 7); ctx.clip();
+    var step = 2;
+    for (var px = 0; px < tw; px += step) {
+      var x = -s.L4 + (px + step / 2) / tw * (s.L4 + s.L1), g = stState(s, x, t);
+      ctx.fillStyle = tCol(g.T); ctx.fillRect(padL + px, top, step + 0.6, th);
+    }
+    var gl = ctx.createLinearGradient(0, top, 0, top + th);
+    gl.addColorStop(0, 'rgba(255,255,255,.16)'); gl.addColorStop(.35, 'rgba(255,255,255,0)'); gl.addColorStop(1, 'rgba(0,0,0,.28)');
+    ctx.fillStyle = gl; ctx.fillRect(padL, top, tw, th);
+    // gas particles (blue = driver gas, white = test mixture)
+    for (var i = 0; i < st.parts.length; i++) { var p = st.parts[i]; ctx.fillStyle = p.d ? 'rgba(160,205,255,.8)' : 'rgba(255,246,232,.85)'; ctx.fillRect(X(p.x) - 1.1, top + p.y * th - 1.1, 2.2, 2.2); }
+    // shock fronts
+    function front(xp) { var gr = ctx.createLinearGradient(xp - 14, 0, xp + 14, 0); gr.addColorStop(0, 'rgba(255,255,255,0)'); gr.addColorStop(.5, 'rgba(255,255,255,.85)'); gr.addColorStop(1, 'rgba(255,255,255,0)'); ctx.fillStyle = gr; ctx.fillRect(xp - 14, top, 28, th); }
+    if (t > 0 && t < s.ta) front(X(s.W * t));
+    if (t > s.ta && t < s.tc) front(X(s.xR(t)));
+    // ignition flash
+    if (s.ign && t > s.tIg) {
+      var k = (t - s.tIg) / (s.tEnd - s.tIg), al = clamp(1 - k * 1.2, 0.2, 1);
+      var rg = ctx.createRadialGradient(X(s.L1), top + th / 2, 2, X(s.L1), top + th / 2, th * 4);
+      rg.addColorStop(0, 'rgba(255,255,230,' + al + ')'); rg.addColorStop(.4, 'rgba(255,200,90,' + al * .6 + ')'); rg.addColorStop(1, 'rgba(255,140,40,0)');
+      ctx.fillStyle = rg; ctx.fillRect(padL, top, tw, th);
+    }
+    ctx.restore();
+
+    // outer glow at ignition
+    if (s.ign && t > s.tIg) {
+      var k2 = clamp(1 - (t - s.tIg) / ((s.tEnd - s.tIg) * 0.7), 0.15, 1);
+      var og = ctx.createRadialGradient(X(s.L1), top + th / 2, th * 0.4, X(s.L1), top + th / 2, th * 2.6);
+      og.addColorStop(0, 'rgba(255,190,80,' + 0.45 * k2 + ')'); og.addColorStop(1, 'rgba(255,120,30,0)');
+      ctx.fillStyle = og; ctx.fillRect(X(s.L1) - th * 2.6, top - th * 2, th * 2.6 + 30, th * 5);
+    }
+
+    // end caps, diaphragm, sensor
+    ctx.fillStyle = '#c7d0df'; ctx.fillRect(padL - 7, top - 7, 5, th + 14); ctx.fillRect(padL + tw + 2, top - 7, 5, th + 14);
+    var xd = X(0);
+    ctx.strokeStyle = '#e6ebf3'; ctx.lineWidth = 2.5; ctx.lineCap = 'round';
+    if (t <= 0) { ctx.beginPath(); ctx.moveTo(xd, top + 1); ctx.lineTo(xd, top + th - 1); ctx.stroke(); }
+    else { ctx.beginPath(); ctx.moveTo(xd, top + 1); ctx.lineTo(xd + 9, top + th * 0.2); ctx.moveTo(xd, top + th - 1); ctx.lineTo(xd + 9, top + th * 0.8); ctx.stroke(); }
+    ctx.fillStyle = '#ffb347'; ctx.beginPath(); ctx.arc(X(s.L1) - 5, top - 9, 3.5, 0, 7); ctx.fill();
+
+    // labels
+    ctx.font = (mob ? '600 9.5px ' : '600 11px ') + FONT; ctx.textBaseline = 'alphabetic'; ctx.textAlign = 'center'; ctx.fillStyle = 'rgba(200,212,232,.85)';
+    var y0 = mob ? 16 : 22;
+    ctx.fillText(mob ? 'DRIVER · ' + s.d.label + ' · ' + s.P4 + ' bar' : 'DRIVER  ·  ' + s.d.label + '  ·  ' + s.P4 + ' bar', X(-s.L4 / 2), y0);
+    ctx.fillText(mob ? 'DRIVEN · ' + s.f.label + ' · ' + s.P1.toFixed(2) + ' bar' : 'DRIVEN (TEST) SECTION  ·  ' + s.f.label + '  ·  ' + s.P1.toFixed(2) + ' bar', X(s.L1 / 2), y0);
+    ctx.font = '10px ' + FONT; ctx.fillStyle = 'rgba(160,172,194,.85)';
+    var lit = s.ign && t > s.tIg;
+    if (!mob && !lit) { ctx.textAlign = 'right'; ctx.fillText('pressure sensor', X(s.L1) - 12, top - 14); }
+    ctx.textAlign = 'center'; ctx.fillText('diaphragm', xd, top + th + 20);
+    ctx.font = '600 11px ' + FONT; ctx.fillStyle = '#ffd59a';
+    if (t > 0 && t < s.ta) ctx.fillText('shock →', clamp(X(s.W * t), padL + 30, padL + tw - 30), top - (mob ? 10 : 14));
+    if (t > s.ta && t < s.tc) ctx.fillText('← reflected shock', clamp(X(s.xR(t)), padL + 60, padL + tw - 70), top - (mob ? 10 : 14));
+    ctx.font = '10px ' + FONT; ctx.fillStyle = 'rgba(160,205,255,.9)';
+    if (t > 0 && !mob && !(lit && s.xc(t) > s.L1 - 1.2)) { ctx.fillText('contact surface', clamp(X(s.xc(t)), padL + 50, padL + tw - 50), top + th + 34); ctx.fillText('expansion fan', clamp(X(-s.a4 * t * 0.55), padL + 40, xd - 40), top + th + 20); }
+    if (lit) { ctx.font = '700 ' + (mob ? 12 : 14) + 'px ' + FONT; ctx.fillStyle = '#fff1c9'; ctx.textAlign = 'right'; ctx.fillText('IGNITION', X(s.L1) + 4, top - (mob ? 24 : 32)); }
+
+    // probe line
+    if (st.probe != null) { ctx.save(); ctx.setLineDash([3, 3]); ctx.strokeStyle = 'rgba(255,255,255,.75)'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(X(st.probe), top - 4); ctx.lineTo(X(st.probe), top + th + 4); ctx.stroke(); ctx.restore(); }
+
+    // footer: time + colour bar
+    ctx.font = '600 11px ' + FONT; ctx.textAlign = 'left'; ctx.textBaseline = 'bottom'; ctx.fillStyle = 'rgba(220,228,240,.9)';
+    ctx.fillText('t = ' + (t * 1e3).toFixed(3) + ' ms', padL, h - 10);
+    if (!mob) {
+      ctx.font = '10px ' + FONT; ctx.fillStyle = 'rgba(160,172,194,.8)';
+      ctx.fillRect(padL + 110, h - 18, X(-s.L4 + 1) - X(-s.L4), 2); ctx.fillText('1 m', padL + 110, h - 22);
+    }
+    colorbar(ctx, w - padR - (mob ? 130 : 170), h - (mob ? 26 : 30), mob ? 130 : 170);
+  }
+
+  function stDrawXT() {
+    var f = fit($('stXT')); if (!f || !st.s) return;
+    var ctx = f.ctx, s = st.s, t = st.t;
+    var A = axes(ctx, f.w, f.h, { xmin: -s.L4, xmax: s.L1, ymin: 0, ymax: s.tEnd * 1e3, xlabel: 'Position along tube (m)', ylabel: 'Time (ms)' });
+    var P = function (x, tt) { return [A.X(x), A.Y(tt * 1e3)]; };
+    ctx.save(); ctx.beginPath(); ctx.rect(A.L, A.T, A.pw, A.ph); ctx.clip();
+    if (t > s.ta) {   // shade the hot test-gas region (region 5)
+      ctx.fillStyle = 'rgba(255,138,61,.16)'; ctx.beginPath(); var q = P(s.L1, s.ta); ctx.moveTo(q[0], q[1]);
+      var n = 30, t1 = Math.min(t, s.tc);
+      for (var i = 1; i <= n; i++) { var tt = s.ta + (t1 - s.ta) * i / n; q = P(s.xR(tt), tt); ctx.lineTo(q[0], q[1]); }
+      if (t > s.tc) { q = P(s.xCs, t); ctx.lineTo(q[0], q[1]); }
+      q = P(s.L1, t); ctx.lineTo(q[0], q[1]); ctx.closePath(); ctx.fill();
+    }
+    function seg(fx, t0, t1, col, dash, wid) {
+      if (t1 <= t0) return;
+      ctx.beginPath(); ctx.strokeStyle = col; ctx.setLineDash(dash || []); ctx.lineWidth = wid || 2;
+      for (var i = 0; i <= 40; i++) { var tt = t0 + (t1 - t0) * i / 40, q = P(fx(tt), tt); if (i) ctx.lineTo(q[0], q[1]); else ctx.moveTo(q[0], q[1]); }
+      ctx.stroke(); ctx.setLineDash([]);
+    }
+    var acc = cssVar('--accent'), mut = cssVar('--muted'), blue = '#5b8def';
+    seg(function (tt) { return Math.max(-s.a4 * tt, -s.L4); }, 0, t, blue, [], 1.6);
+    seg(function (tt) { return Math.min((s.u2 - s.a3) * tt, s.xc(tt)); }, 0, t, blue, [4, 3], 1.4);
+    seg(s.xc, 0, t, mut, [5, 4], 1.6);
+    seg(function (tt) { return s.W * tt; }, 0, Math.min(t, s.ta), acc, [], 2.4);
+    if (t > s.ta) seg(s.xR, s.ta, Math.min(t, s.tc), acc, [], 2.4);
+    if (s.ign && t >= s.tIg) {
+      var c = P(s.L1, s.tIg); ctx.fillStyle = '#ffd166'; ctx.strokeStyle = '#e86a10'; ctx.lineWidth = 1.5;
+      ctx.beginPath(); for (var k = 0; k < 10; k++) { var r = k % 2 ? 3.5 : 8, an = -Math.PI / 2 + k * Math.PI / 5; ctx.lineTo(c[0] - 6 + r * Math.cos(an), c[1] + r * Math.sin(an)); } ctx.closePath(); ctx.fill(); ctx.stroke();
+    }
+    if (t > 0 && t < s.tEnd) { var y = A.Y(t * 1e3); ctx.strokeStyle = cssVar('--text'); ctx.globalAlpha = .3; ctx.setLineDash([3, 4]); ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(A.L, y); ctx.lineTo(A.L + A.pw, y); ctx.stroke(); ctx.globalAlpha = 1; ctx.setLineDash([]); }
+    ctx.restore();
+    ctx.font = '10px ' + FONT; ctx.fillStyle = cssVar('--muted'); ctx.textAlign = 'center'; ctx.textBaseline = 'top';
+    ctx.fillText('driver', A.X(-s.L4 / 2), A.T + 4); ctx.fillText('test section', A.X(s.L1 / 2), A.T + 4);
+    ctx.strokeStyle = cssVar('--line'); ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(A.X(0), A.T); ctx.lineTo(A.X(0), A.T + A.ph); ctx.stroke();
+  }
+
+  function stDrawPT() {
+    var f = fit($('stPT')); if (!f || !st.s) return;
+    var ctx = f.ctx, s = st.s, t = st.t, acc = cssVar('--accent');
+    var A = axes(ctx, f.w, f.h, { xmin: 0, xmax: s.tEnd * 1e3, ymin: 0, ymax: niceCeil(s.Pmax * 1.18), xlabel: 'Time after diaphragm burst (ms)', ylabel: 'Pressure (bar)' });
+    if (t <= 0) return;
+    var ts = [], n = 500, i;
+    for (i = 0; i <= n; i++) ts.push(s.tEnd * i / n);
+    ts.push(s.ta - 1e-9, s.ta); if (s.ign) for (i = 0; i <= 20; i++) ts.push(s.tIg + s.rise * i / 20);
+    ts = ts.filter(function (v) { return v <= t; }).sort(function (a, b) { return a - b; }); ts.push(t);
+    ctx.save(); ctx.beginPath(); ctx.rect(A.L, A.T, A.pw, A.ph); ctx.clip();
+    ctx.beginPath(); ts.forEach(function (tt, j) { var x = A.X(tt * 1e3), y = A.Y(s.pEW(tt)); if (j) ctx.lineTo(x, y); else ctx.moveTo(x, y); });
+    ctx.strokeStyle = acc; ctx.lineWidth = 2; ctx.stroke();
+    ctx.lineTo(A.X(t * 1e3), A.Y(0)); ctx.lineTo(A.X(0), A.Y(0)); ctx.closePath();
+    var g = ctx.createLinearGradient(0, A.T, 0, A.T + A.ph); g.addColorStop(0, 'rgba(255,120,40,.22)'); g.addColorStop(1, 'rgba(255,120,40,0)'); ctx.fillStyle = g; ctx.fill();
+    ctx.restore();
+    ctx.font = '10.5px ' + FONT; ctx.fillStyle = cssVar('--muted'); ctx.textAlign = 'left'; ctx.textBaseline = 'bottom';
+    if (t > s.ta) { ctx.textAlign = 'right'; ctx.fillText('P₅ = ' + fmt(s.P5, 1) + ' bar', A.X(s.ta * 1e3) - 6, A.Y(s.P5) - 3); }
+    if (s.ign && t >= s.tIg + s.rise) tauArrow(ctx, A.X(s.ta * 1e3), A.X(s.tIg * 1e3), A.Y(s.P5 * 1.55), 'τ = ' + fmtTau(s.tau), cssVar('--text'));
+  }
+
+  function stDrawAll() { stDrawStage(); stDrawXT(); stDrawPT(); stProbeUpdate(); }
+
+  function stReadouts() {
+    var s = st.s;
+    $('stP4v').textContent = s.P4 + ' bar'; $('stP1v').textContent = s.P1.toFixed(2) + ' bar';
+    $('stMs').textContent = fmt(s.Ms, 2); $('stW').textContent = Math.round(s.W) + ' m/s';
+    $('stT2').textContent = Math.round(s.T2) + ' K'; $('stP2').textContent = fmt(s.P2, 1) + ' bar';
+    $('stT5').textContent = Math.round(s.T5) + ' K'; $('stP5').textContent = fmt(s.P5, 1) + ' bar';
+    $('stTau').textContent = s.p.fuel === 'inert' ? 'no fuel, no ignition' : s.ign ? fmtTau(s.tau) : '> 6 ms (no ignition)';
+  }
+
+  function stReset() { st.s = stSolve(stRead()); st.t = 0; st.real = 0; st.run = false; st.done = false; stInitParts(); $('stGo').innerHTML = '▶&nbsp; Fire shock'; stReadouts(); stCaption(); stDrawAll(); }
+  function stFire() { stReset(); st.run = true; stCaption(); kick(); }
+
+  function stProbeUpdate() {
+    var el = $('stProbe');
+    if (st.probe == null || !st.s || !st.geom) { el.style.display = 'none'; return; }
+    var g = stState(st.s, st.probe, st.t), G = st.geom, cv = $('stCanvas');
+    el.innerHTML = 'x = ' + st.probe.toFixed(2) + ' m<br>T = ' + Math.round(g.T) + ' K<br>P = ' + fmt(g.P, 2) + ' bar<br>u = ' + Math.round(g.u) + ' m/s';
+    el.style.display = 'block';
+    var left = G.X(st.probe) + 12, wEl = el.offsetWidth;
+    if (left + wEl > cv.clientWidth - 6) left = G.X(st.probe) - wEl - 12;
+    el.style.left = left + 'px'; el.style.top = Math.max(4, G.top - 6) + 'px';
+  }
+  function stPointer(e) {
+    var G = st.geom; if (!G || !st.s) return;
+    var r = $('stCanvas').getBoundingClientRect(), px = e.clientX - r.left, py = e.clientY - r.top;
+    if (px < G.padL || px > G.padL + G.tw || py < G.top - 30 || py > G.top + G.th + 30) { st.probe = null; }
+    else st.probe = -st.s.L4 + (px - G.padL) / G.tw * (st.s.L4 + st.s.L1);
+    if (!st.run) { stDrawStage(); stProbeUpdate(); }
+  }
+
+  /* ============================================================
+     RAPID COMPRESSION MACHINE
+     ============================================================ */
+  var rc = { s: null, t: 0, real: 0, run: false, done: false, parts: [] };
+
+  function rcRead() { return { CR: +$('rcCR').value, T0: +$('rcT0').value, P0: +$('rcP0').value, ar: +$('rcAr').value / 100, fuel: $('rcFuel').value }; }
+
+  function rcSolve(p) {
+    var cp = p.ar * 2.5 + (1 - p.ar) * 3.5, g = cp / (cp - 1);    // cp/R of the N2/Ar diluent
+    var tcomp = 0.03, thl = 0.25;
+    var Tc = p.T0 * Math.pow(p.CR, g - 1), Pc = p.P0 * Math.pow(p.CR, g);
+    var prof = function (u) { u = clamp(u, 0, 1); return 1 - Math.pow(1 - u, 3) * (1 + 3 * u); };   // piston position: fast stroke, soft stop
+    var vr = function (t) { return t >= tcomp ? p.CR : 1 / (1 - (1 - 1 / p.CR) * prof(t / tcomp)); };
+    var gas = function (t) {
+      if (t < tcomp) { var r = vr(Math.max(t, 0)); return { T: p.T0 * Math.pow(r, g - 1), P: p.P0 * Math.pow(r, g) }; }
+      var P = Pc * Math.exp(-(t - tcomp) / thl); return { T: Tc * Math.pow(P / Pc, (g - 1) / g), P: P };
+    };
+    var f = FUELS[p.fuel], tIg = null, I = 0, dt = 2e-5;
+    if (p.fuel !== 'inert') for (var t = 0; t < tcomp + 0.1; t += dt) { var q = gas(t); I += dt / (f.tau(q.T, q.P) * 1e-6); if (I >= 1) { tIg = t; break; } }
+    var win = tIg !== null ? Math.max(0.015, (tIg - tcomp) + 0.012) : 0.1;
+    var s = { p: p, g: g, Tc: Tc, Pc: Pc, tcomp: tcomp, tIg: tIg, win: win, tEnd: tcomp + win, vr: vr, gas: gas, Pf: 2.7, rise: 0.0006 };
+    s.burn = function (t) { return tIg === null || t < tIg ? 0 : smooth((t - tIg) / s.rise); };
+    s.P = function (t) { return gas(t).P * (1 + (s.Pf - 1) * s.burn(t)) * (1 + (t > tcomp ? 0.004 * Math.sin(t * 2.1e3) * Math.sin(t * 7.7e2) : 0)); };
+    s.T = function (t) { var b = s.burn(t), T = gas(t).T; return T + (Math.min(T + 1800, 3000) - T) * b; };
+    s.tau = tIg !== null ? tIg - tcomp : Infinity;
+    s.Pmax = tIg !== null ? Math.max(Pc, gas(tIg).P) * s.Pf : Pc;
+    return s;
+  }
+
+  function rcInitParts() { rc.parts = []; for (var i = 0; i < 120; i++) rc.parts.push({ xi: Math.random(), y: 0.1 + Math.random() * 0.8, ph: Math.random() * 6.28, sp: 0.6 + Math.random() }); }
+  function rcPhases() { var k = $('rcSlow').checked ? 2.4 : 1; return { A: 2.8 * k, B: 4.8 * k }; }
+  function rcSimTime(real) { var ph = rcPhases(), s = rc.s; return real < ph.A ? s.tcomp * real / ph.A : s.tcomp + Math.min(1, (real - ph.A) / ph.B) * s.win; }
+  function rcAdvance(dt) {
+    rc.real += dt; rc.t = rcSimTime(rc.real);
+    var ph = rcPhases();
+    if (rc.real >= ph.A + ph.B) { rc.run = false; rc.done = true; $('rcGo').innerHTML = '↻&nbsp; Run again'; }
+    rcCaption();
+  }
+
+  function rcCaption() {
+    var s = rc.s, t = rc.t, el = $('rcCaption');
+    if (!rc.run && !rc.done) return setCaption(el, 'Set the conditions, then compress. Predicted conditions at TDC: <b>' + Math.round(s.Tc) + ' K</b>, <b>' + fmt(s.Pc, 1) + ' bar</b>.');
+    if (s.tIg !== null && t >= s.tIg) return setCaption(el, '<b>Auto-ignition!</b> ' + (s.tau < 0 ? 'The mixture ignited during compression.' : 'The mixture ignited <b>' + fmtTau(s.tau) + '</b> after top dead centre.'), 'boom');
+    if (t < s.tcomp) return setCaption(el, 'Both pistons compress the mixture: <b>' + Math.round(s.gas(t).T) + ' K</b>, <b>' + fmt(s.gas(t).P, 1) + ' bar</b> and rising.', 'live');
+    if (rc.done) return setCaption(el, 'No ignition within 100 ms. Try a higher compression ratio or more argon.');
+    return setCaption(el, 'Both pistons are locked at top dead centre. The gas sits at about <b>' + Math.round(s.gas(t).T) + ' K</b> and slowly loses heat. Waiting for ignition…', 'live');
+  }
+
+  function rcDrawStage() {
+    // Twin (opposed) piston RCM: two driving systems push two pistons into a central optical combustion chamber
+    var f = fit($('rcCanvas')); if (!f || !rc.s) return;
+    var ctx = f.ctx, w = f.w, h = f.h, s = rc.s, t = rc.t, mob = w < 600;
+    var top = h * (mob ? 0.33 : 0.36), ch = h * (mob ? 0.26 : 0.26), mid = top + ch / 2, cx = w / 2;
+    var drvW = mob ? 34 : 104, edge = mob ? 8 : 34, pistW = mob ? 12 : 24, gap = mob ? 12 : 44;
+    var bdcL = edge + drvW + gap + pistW, bdcR = w - bdcL;             // piston faces at bottom dead centre
+    var L0 = bdcR - bdcL, l = L0 / s.vr(t), xl = cx - l / 2, xr = cx + l / 2;
+    var T = s.T(t), b = s.burn(t), lit = b > 0.5;
+    var winW = Math.max(L0 / s.p.CR * 1.25, mob ? 26 : 46), winH = ch + (mob ? 18 : 30);
+
+    function driver(x) {   // driving system: frame, tie rods and hydraulic/pneumatic cylinder
+      var y0 = mid - ch * 1.05, hh = ch * 2.1;
+      ctx.fillStyle = 'rgba(255,255,255,.05)'; rr(ctx, x, y0, drvW, hh, 10); ctx.fill();
+      ctx.strokeStyle = 'rgba(255,255,255,.22)'; ctx.lineWidth = 1.2; ctx.stroke();
+      var dg = ctx.createLinearGradient(0, mid - ch * .6, 0, mid + ch * .6); dg.addColorStop(0, '#3a4a68'); dg.addColorStop(.5, '#24324c'); dg.addColorStop(1, '#141d30');
+      ctx.fillStyle = dg; rr(ctx, x + drvW * .12, mid - ch * .6, drvW * .76, ch * 1.2, 8); ctx.fill();
+      ctx.fillStyle = 'rgba(200,212,232,.35)'; ctx.fillRect(x + 4, y0 + 8, drvW - 8, 2); ctx.fillRect(x + 4, y0 + hh - 10, drvW - 8, 2);
+      if (!mob) for (var k = 1; k < 5; k++) { ctx.fillStyle = 'rgba(255,255,255,.10)'; ctx.fillRect(x + drvW * .12 + k * drvW * .76 / 5, mid - ch * .6, 1.5, ch * 1.2); }
+    }
+    driver(edge); driver(w - edge - drvW);
+
+    // cylinder bore (one long barrel through the chamber)
+    var c0 = bdcL - pistW - 8, c1 = bdcR + pistW + 8;
+    rr(ctx, c0, top - 5, c1 - c0, ch + 10, 9); ctx.fillStyle = 'rgba(255,255,255,.05)'; ctx.fill(); ctx.strokeStyle = 'rgba(255,255,255,.26)'; ctx.lineWidth = 1.3; ctx.stroke();
+
+    // optical chamber block with window and bolts
+    var bx = cx - winW / 2 - (mob ? 10 : 18), bw = winW + (mob ? 20 : 36), by = mid - winH / 2 - (mob ? 8 : 14), bh = winH + (mob ? 16 : 28);
+    ctx.fillStyle = 'rgba(120,135,160,.16)'; rr(ctx, bx, by, bw, bh, 8); ctx.fill(); ctx.strokeStyle = 'rgba(200,212,232,.35)'; ctx.lineWidth = 1.2; ctx.stroke();
+    ctx.fillStyle = 'rgba(200,212,232,.45)';
+    var nb = mob ? 3 : 4;
+    for (var i = 0; i < nb; i++) { var yy = by + 8 + i * (bh - 16) / (nb - 1); [bx + 5, bx + bw - 5].forEach(function (xx) { ctx.beginPath(); ctx.arc(xx, yy, mob ? 1.6 : 2.4, 0, 7); ctx.fill(); }); }
+
+    // gas between the pistons
+    ctx.save(); ctx.beginPath(); ctx.rect(xl, top, xr - xl, ch); ctx.clip();
+    ctx.fillStyle = tCol(T); ctx.fillRect(xl, top, xr - xl, ch);
+    var gl = ctx.createLinearGradient(0, top, 0, top + ch); gl.addColorStop(0, 'rgba(255,255,255,.15)'); gl.addColorStop(.35, 'rgba(255,255,255,0)'); gl.addColorStop(1, 'rgba(0,0,0,.28)'); ctx.fillStyle = gl; ctx.fillRect(xl, top, xr - xl, ch);
+    var amp = 1.4 * Math.sqrt(T / 300), now = performance.now() / 1000;   // particles jiggle more as the gas gets hotter
+    ctx.fillStyle = 'rgba(255,246,232,.85)';
+    for (i = 0; i < rc.parts.length; i++) { var p = rc.parts[i]; var jx = amp * Math.sin(p.ph + now * 9 * p.sp), jy = amp * Math.cos(p.ph * 1.3 + now * 8 * p.sp); ctx.fillRect(xl + 3 + p.xi * (l - 6) + jx - 1.1, top + p.y * ch + jy - 1.1, 2.2, 2.2); }
+    if (s.tIg !== null && t >= s.tIg) {
+      var k1 = clamp(1 - (t - s.tIg) / Math.max(0.004, (s.tEnd - s.tIg) * 0.5), 0.15, 1);
+      var rg = ctx.createRadialGradient(cx, mid, 2, cx, mid, Math.max(l, ch) * 1.1);
+      rg.addColorStop(0, 'rgba(255,255,235,' + k1 + ')'); rg.addColorStop(.5, 'rgba(255,205,100,' + k1 * .6 + ')'); rg.addColorStop(1, 'rgba(255,150,50,' + k1 * .2 + ')');
+      ctx.fillStyle = rg; ctx.fillRect(xl, top, xr - xl, ch);
+    }
+    ctx.restore();
+    // window glass outline (the optical access)
+    ctx.strokeStyle = 'rgba(170,215,255,.55)'; ctx.lineWidth = 1.5; rr(ctx, cx - winW / 2, mid - winH / 2, winW, winH, 5); ctx.stroke();
+    ctx.fillStyle = 'rgba(170,215,255,.06)'; ctx.fill();
+    if (s.tIg !== null && t >= s.tIg) {
+      var k2 = clamp(1 - (t - s.tIg) / Math.max(0.004, (s.tEnd - s.tIg) * 0.6), 0.1, 1);
+      var og = ctx.createRadialGradient(cx, mid, ch * 0.3, cx, mid, ch * 2.6);
+      og.addColorStop(0, 'rgba(255,190,80,' + 0.5 * k2 + ')'); og.addColorStop(1, 'rgba(255,120,30,0)');
+      ctx.fillStyle = og; ctx.fillRect(cx - ch * 2.6, mid - ch * 2.6, ch * 5.2, ch * 5.2);
+    }
+
+    // rods and pistons (mirror images)
+    var rodH = ch * 0.24;
+    function piston(face, dir) {   // dir = +1 for left piston (moves right), -1 for right piston
+      var back = face - dir * pistW, rodEnd = dir > 0 ? edge + drvW : w - edge - drvW;
+      var rg2 = ctx.createLinearGradient(0, mid - rodH / 2, 0, mid + rodH / 2); rg2.addColorStop(0, '#dfe6f0'); rg2.addColorStop(1, '#7d899d');
+      ctx.fillStyle = rg2; ctx.fillRect(Math.min(rodEnd, back), mid - rodH / 2, Math.abs(back - rodEnd), rodH);
+      var pg = ctx.createLinearGradient(0, top, 0, top + ch); pg.addColorStop(0, '#eef2f8'); pg.addColorStop(.5, '#aab5c6'); pg.addColorStop(1, '#6e7a8e');
+      ctx.fillStyle = pg; rr(ctx, Math.min(face, back), top + 1, pistW, ch - 2, 3); ctx.fill();
+      ctx.fillStyle = 'rgba(40,50,70,.5)';
+      for (var r = 1; r <= 2; r++) ctx.fillRect(back + dir * (pistW * r / 3) - 1, top + 1, 2, ch - 2);
+    }
+    piston(xl, 1); piston(xr, -1);
+
+    // pressure sensor on top of the chamber
+    ctx.fillStyle = '#ffb347'; ctx.fillRect(cx - 3, by - 7, 6, 7); ctx.beginPath(); ctx.arc(cx, by - 8, 3.2, 0, 7); ctx.fill();
+
+    // TDC / BDC markers on both sides
+    var half = L0 / s.p.CR / 2;
+    ctx.save(); ctx.setLineDash([3, 3]); ctx.strokeStyle = 'rgba(200,212,232,.45)'; ctx.lineWidth = 1;
+    [bdcL, bdcR].forEach(function (x) { ctx.beginPath(); ctx.moveTo(x, top + ch + 6); ctx.lineTo(x, top + ch + 16); ctx.stroke(); });
+    ctx.restore();
+    ctx.font = '10px ' + FONT; ctx.fillStyle = 'rgba(170,182,204,.9)'; ctx.textAlign = 'center'; ctx.textBaseline = 'top';
+    ctx.fillText('BDC', bdcL, top + ch + 19); ctx.fillText('BDC', bdcR, top + ch + 19);
+    if (!mob) ctx.fillText('TDC: chamber ' + (s.p.CR > 0 ? '' : '') + '1/' + s.p.CR.toFixed(1) + ' of initial length', cx, by + bh + 6);
+    void half;
+
+    // labels
+    ctx.font = (mob ? '600 9.5px ' : '600 11px ') + FONT; ctx.textBaseline = 'alphabetic'; ctx.fillStyle = 'rgba(200,212,232,.85)';
+    var y0 = mob ? 15 : 22;
+    ctx.textAlign = 'center';
+    ctx.fillText(mob ? 'DRIVE' : 'DRIVING SYSTEM', edge + drvW / 2, y0); ctx.fillText(mob ? 'DRIVE' : 'DRIVING SYSTEM', w - edge - drvW / 2, y0);
+    ctx.fillText(mob ? 'CHAMBER' : 'COMBUSTION CHAMBER', cx, y0);
+    ctx.font = '10px ' + FONT; ctx.fillStyle = 'rgba(170,182,204,.9)';
+    if (!mob) ctx.fillText(s.p.fuel === 'inert' ? 'air' : FUELS[s.p.fuel].label.replace('/air', '') + ' / O₂ / N₂' + (s.p.ar > 0 ? ' / Ar' : ''), cx, y0 + 15);
+    if (xl > cx - (mob ? 50 : 120)) { /* pistons close together: skip piston labels */ }
+    else { ctx.fillText('piston', xl - pistW / 2, top - 10); ctx.fillText('piston', xr + pistW / 2, top - 10); }
+    if (lit) { ctx.font = '700 ' + (mob ? 12 : 14) + 'px ' + FONT; ctx.fillStyle = '#fff1c9'; ctx.textAlign = 'center'; ctx.fillText('IGNITION', cx, by - (mob ? 14 : 18)); }
+    else if (!mob) { ctx.textAlign = 'left'; ctx.fillText('pressure sensor', cx + 8, by - 6); }
+
+    // live gauges + colour bar
+    ctx.textAlign = 'left'; ctx.font = '600 11px ' + FONT; ctx.fillStyle = 'rgba(220,228,240,.92)'; ctx.textBaseline = 'bottom';
+    var trel = (t - s.tcomp) * 1e3;
+    ctx.fillText((trel < 0 ? 't = ' + trel.toFixed(1) + ' ms to TDC' : 't = +' + trel.toFixed(1) + ' ms after TDC') + '   ·   ' + Math.round(T) + ' K   ·   ' + fmt(s.P(t), 1) + ' bar', mob ? 10 : edge, h - 10);
+    if (!mob) colorbar(ctx, w - edge - 170, h - 30, 170);
+  }
+
+  function rcDrawPT() {
+    var f = fit($('rcPT')); if (!f || !rc.s) return;
+    var ctx = f.ctx, s = rc.s, t = rc.t, acc = cssVar('--accent');
+    var A = axes(ctx, f.w, f.h, { xmin: -s.tcomp * 1e3, xmax: s.win * 1e3, ymin: 0, ymax: niceCeil(s.Pmax * 1.15), xlabel: 'Time relative to top dead centre (ms)', ylabel: 'Pressure (bar)' });
+    ctx.save(); ctx.setLineDash([4, 4]); ctx.strokeStyle = cssVar('--muted'); ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(A.X(0), A.T); ctx.lineTo(A.X(0), A.T + A.ph); ctx.stroke(); ctx.restore();
+    ctx.font = '10px ' + FONT; ctx.fillStyle = cssVar('--muted'); ctx.textAlign = 'left'; ctx.textBaseline = 'top'; ctx.fillText('TDC', A.X(0) + 4, A.T + 2);
+    if (t <= 0) return;
+    var ts = [], n = 600, i;
+    for (i = 0; i <= n; i++) ts.push(s.tEnd * i / n);
+    if (s.tIg !== null) for (i = 0; i <= 24; i++) ts.push(s.tIg + s.rise * i / 24);
+    ts = ts.filter(function (v) { return v <= t; }).sort(function (a, b) { return a - b; }); ts.push(t);
+    ctx.save(); ctx.beginPath(); ctx.rect(A.L, A.T, A.pw, A.ph); ctx.clip();
+    ctx.beginPath(); ts.forEach(function (tt, j) { var x = A.X((tt - s.tcomp) * 1e3), y = A.Y(s.P(tt)); if (j) ctx.lineTo(x, y); else ctx.moveTo(x, y); });
+    ctx.strokeStyle = acc; ctx.lineWidth = 2; ctx.stroke();
+    ctx.lineTo(A.X((t - s.tcomp) * 1e3), A.Y(0)); ctx.lineTo(A.X(-s.tcomp * 1e3), A.Y(0)); ctx.closePath();
+    var g = ctx.createLinearGradient(0, A.T, 0, A.T + A.ph); g.addColorStop(0, 'rgba(255,120,40,.22)'); g.addColorStop(1, 'rgba(255,120,40,0)'); ctx.fillStyle = g; ctx.fill();
+    ctx.restore();
+    if (t >= s.tcomp) { ctx.font = '10.5px ' + FONT; ctx.fillStyle = cssVar('--muted'); ctx.textAlign = 'left'; ctx.textBaseline = 'bottom'; ctx.textAlign = 'right'; ctx.fillText('P꜀ = ' + fmt(s.Pc, 1) + ' bar', A.X(0) - 6, A.Y(s.Pc) - 4); }
+    if (s.tIg !== null && s.tau > 0 && t >= s.tIg + s.rise) tauArrow(ctx, A.X(0), A.X(s.tau * 1e3), A.Y(s.Pc * 1.6), 'τ = ' + fmtTau(s.tau), cssVar('--text'));
+  }
+
+  function rcDrawAll() { rcDrawStage(); rcDrawPT(); }
+  function rcReadouts() {
+    var s = rc.s, p = s.p;
+    $('rcCRv').textContent = p.CR.toFixed(1); $('rcT0v').textContent = p.T0 + ' K'; $('rcP0v').textContent = p.P0.toFixed(2) + ' bar'; $('rcArv').textContent = Math.round(p.ar * 100) + ' %';
+    $('rcG').textContent = s.g.toFixed(3); $('rcTc').textContent = Math.round(s.Tc) + ' K'; $('rcPc').textContent = fmt(s.Pc, 1) + ' bar';
+    $('rcTau').textContent = p.fuel === 'inert' ? 'no fuel, no ignition' : s.tIg === null ? '> 100 ms (no ignition)' : s.tau < 0 ? 'during compression' : fmtTau(s.tau);
+  }
+  function rcReset() { rc.s = rcSolve(rcRead()); rc.t = 0; rc.real = 0; rc.run = false; rc.done = false; rcInitParts(); $('rcGo').innerHTML = '▶&nbsp; Compress'; rcReadouts(); rcCaption(); rcDrawAll(); }
+  function rcFire() { rcReset(); rc.run = true; rcCaption(); kick(); }
+
+  /* ---------- animation loop (only runs while an experiment is playing) ---------- */
+  var raf = null, last = 0;
+  function loop(now) {
+    var dt = Math.min(0.05, (now - last) / 1000); last = now;
+    var any = false;
+    if (st.run) { stAdvance(dt); stDrawAll(); any = true; }
+    if (rc.run) { rcAdvance(dt); rcDrawAll(); any = true; }
+    raf = any ? requestAnimationFrame(loop) : null;
+  }
+  function kick() { if (!raf) { last = performance.now(); raf = requestAnimationFrame(loop); } }
+
+  /* ---------- wiring ---------- */
+  ['stP4', 'stP1', 'stDriver', 'stFuel'].forEach(function (id) { $(id).addEventListener('input', stReset); });
+  ['rcCR', 'rcT0', 'rcP0', 'rcAr', 'rcFuel'].forEach(function (id) { $(id).addEventListener('input', rcReset); });
+  $('stGo').addEventListener('click', stFire); $('stReset').addEventListener('click', stReset);
+  $('rcGo').addEventListener('click', rcFire); $('rcReset').addEventListener('click', rcReset);
+  var stc = $('stCanvas');
+  stc.addEventListener('pointermove', stPointer); stc.addEventListener('pointerdown', stPointer);
+  stc.addEventListener('pointerleave', function () { st.probe = null; if (!st.run) { stDrawStage(); stProbeUpdate(); } });
+
+  var tabs = [$('tab-st'), $('tab-rc')], panels = [$('panel-st'), $('panel-rc')];
+  function selectTab(i, focus) {
+    tabs.forEach(function (tb, j) { tb.setAttribute('aria-selected', j === i); tb.tabIndex = j === i ? 0 : -1; panels[j].hidden = j !== i; });
+    if (focus) tabs[i].focus();
+    if (i === 0) stDrawAll(); else rcDrawAll();
+  }
+  tabs.forEach(function (tb, i) {
+    tb.addEventListener('click', function () { selectTab(i); });
+    tb.addEventListener('keydown', function (e) { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); selectTab((i + 1) % 2, true); } });
+  });
+
+  var pending = false;
+  function redraw() { if (pending) return; pending = true; requestAnimationFrame(function () { pending = false; if (!panels[0].hidden) stDrawAll(); else rcDrawAll(); }); }
+  if ('ResizeObserver' in window) { var ro = new ResizeObserver(redraw); ['stCanvas', 'stXT', 'stPT', 'rcCanvas', 'rcPT'].forEach(function (id) { ro.observe($(id)); }); }
+  else window.addEventListener('resize', redraw);
+  var tb = $('themeBtn'); if (tb) tb.addEventListener('click', function () { setTimeout(redraw, 0); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(redraw);
+
+  stReset(); rcReset();
+})();
+</script>
+
+<!-- ============================================================
+     VISITOR STATISTICS (GoatCounter: free, no cookies, no banner needed)
+     1. Sign up at https://www.goatcounter.com and choose a code, e.g. "mohammadadil"
+     2. Put that code below in place of YOUR-GOATCOUNTER-CODE (same code in every page)
+     3. Optional public counter: in GoatCounter go to Settings and tick
+        "Allow adding visitor counts on your website"; the total then appears in the footer.
+     ============================================================ -->
+<script>
+(function () {
+  var GC_CODE = 'YOUR-GOATCOUNTER-CODE';
+  if (!GC_CODE || GC_CODE.indexOf('YOUR-') === 0) return;   // not set up yet: do nothing
+  var base = 'https://' + GC_CODE + '.goatcounter.com';
+  var s = document.createElement('script');
+  s.async = true; s.src = '//gc.zgo.at/count.js'; s.setAttribute('data-goatcounter', base + '/count');
+  document.body.appendChild(s);
+  var box = document.getElementById('visits');
+  if (box && window.fetch) {
+    fetch(base + '/counter/TOTAL.json').then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
+      if (d && d.count) { box.querySelector('b').textContent = d.count; box.hidden = false; }
+    }).catch(function () {});
+  }
+})();
+</script>
+</body>
+</html>
